@@ -62,6 +62,11 @@
     #print-root .sig { display: flex; justify-content: space-between; gap: 18px; margin-top: 36px; page-break-inside: avoid; }
     #print-root .sig div { flex: 1; text-align: center; font-size: 10pt; }
     #print-root .foot { margin-top: 18px; font-size: 8.5pt; color: #444; }
+    #print-root table.pr-wrap, #print-root table.pr-wrap > tbody > tr > td, #print-root table.pr-wrap > tfoot > tr > td { border: 0; padding: 0; }
+    #print-root .pr-space { height: 19mm; }
+    #print-root table.pr-wrap > tbody > tr, #print-root table.pr-wrap > tfoot > tr { page-break-inside: auto; }
+    #print-root .pr-footer { position: fixed; left: 0; right: 0; bottom: 0; border-top: 1px solid #091224; padding-top: 4px; font-size: 8pt; line-height: 1.45; color: #333; text-align: center; background: #fff; }
+    #print-root .pr-footer b { color: #091224; }
   }
 </style>
 </head>
@@ -238,8 +243,28 @@
             <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
             พิมพ์ / บันทึกผลเป็น PDF
           </button>
-          <p class="text-[11px] text-navy-300 mt-2 text-center">ในหน้าต้นแบบบางแห่งอาจพิมพ์ไม่ได้ — เปิดไฟล์ HTML โดยตรงแล้วกด Ctrl+P / ⌘+P</p>
           <button id="reset-btn" class="mt-2 w-full text-xs text-navy-300 hover:text-rose-300 py-1">ล้างผลการประเมินทั้งหมด</button>
+        </div>
+        <div class="rounded-xl border border-gold-300 bg-white overflow-hidden">
+          <p class="px-4 py-2 text-[11px] font-bold tracking-widest text-gold-700 bg-gold-50 border-b border-gold-200">ต่อยอดงานตรวจของคุณ</p>
+          <a href="#services" class="group flex gap-3 px-4 py-3.5 hover:bg-slate-50 border-b border-slate-100">
+            <span class="grid place-items-center w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 shrink-0">
+              <svg viewBox="0 0 24 24" class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-[13px] text-slate-700 leading-snug">ต้องการกระดาษทำการฉบับเต็มครบทั้ง Clause 4–10 และ Annex A 93 Controls ในรูปแบบไฟล์ Excel พร้อมสูตรคำนวณ?</span>
+              <span class="inline-block mt-1.5 text-xs font-semibold text-navy-800 group-hover:text-gold-700">ดูรายละเอียด / สั่งซื้อ →</span>
+            </span>
+          </a>
+          <a href="#contact" data-service="Package 2: Independent Internal Audit Review & Sign-off" class="svc-cta group flex gap-3 px-4 py-3.5 hover:bg-slate-50">
+            <span class="grid place-items-center w-9 h-9 rounded-lg bg-navy-900 text-gold-300 shrink-0">
+              <svg viewBox="0 0 24 24" class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-[13px] text-slate-700 leading-snug">ไม่มั่นใจว่าหลักฐานที่มีจะผ่านการตรวจจาก CB หรือไม่?</span>
+              <span class="inline-block mt-1.5 text-xs font-semibold text-navy-800 group-hover:text-gold-700">จองคิวให้ Lead Auditor ช่วยสอบทาน →</span>
+            </span>
+          </a>
         </div>
         <div class="bg-white rounded-xl border border-slate-200 p-4 text-xs text-slate-600 leading-relaxed">
           <p class="font-semibold text-navy-900 text-sm mb-1">เกณฑ์การจัดระดับ</p>
@@ -872,6 +897,11 @@ function buildReport() {
   const findRows = findings.length ? findings.map((it,i) => `<tr><td style="text-align:center">${i+1}</td><td>${STATUS_TH[state.status[it.id]]}</td><td>${esc(it.ref)}</td><td>${esc(state.notes[it.id] || it.title)}</td></tr>`).join("")
     : `<tr><td colspan="4" style="text-align:center">ไม่พบข้อบกพร่องหรือข้อสังเกต</td></tr>`;
   $("#print-root").innerHTML = `
+    <div class="pr-footer">
+      เอกสารนี้สร้างจากเครื่องมือประเมินเบื้องต้น <b>ISO 27001:2022 Audit &amp; QA Hub</b> (github.io) | พัฒนาโดยผู้เชี่ยวชาญที่ผ่านการรับรอง CQI &amp; IRCA Certified ISO/IEC 27001:2022 Lead Auditor &amp; ECSS<br>
+      ต้องการผู้เชี่ยวชาญช่วยสอบทานกระดาษทำการ (Peer Review) และลงนามรับรองก่อนวันตรวจจริง (CB) ติดต่อ Line: <b>${esc(CONFIG.lineId)}</b> หรือ Email: <b>${esc(CONFIG.email)}</b>
+    </div>
+    <table class="pr-wrap"><tfoot><tr><td><div class="pr-space"></div></td></tr></tfoot><tbody><tr><td>
     <h1>รายงานผลการตรวจประเมินภายใน<br>ระบบบริหารความมั่นคงปลอดภัยสารสนเทศ (ISMS) ตามมาตรฐาน ISO/IEC 27001:2022</h1>
     <div class="sub">Internal Audit Report</div>
     <table>
@@ -896,7 +926,8 @@ function buildReport() {
       <div>ลงชื่อ ...................................................<br>( ................................................ )<br>ผู้สอบทาน (Reviewer)<br>วันที่ ........./........./.........</div>
       <div>ลงชื่อ ...................................................<br>( ................................................ )<br>ผู้แทนหน่วยรับตรวจ<br>วันที่ ........./........./.........</div>
     </div>
-    <div class="foot">จัดทำโดย ISO 27001:2022 Internal Audit & QA Hub — พิมพ์เมื่อ ${new Date().toLocaleString("th-TH")}</div>`;
+    <div class="foot">พิมพ์เมื่อ ${new Date().toLocaleString("th-TH")}</div>
+    </td></tr></tbody></table>`;
 }
 $("#print-btn").onclick = () => { buildReport(); try { window.print(); } catch(e) { toast("เบราว์เซอร์นี้ไม่อนุญาตให้พิมพ์ — กด Ctrl+P / ⌘+P"); } };
 window.addEventListener("beforeprint", buildReport);
