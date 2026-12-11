@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISO 27001:2022 Internal Audit & QA Hub</title>
+<meta name="claude:search" content="A Thai-language toolkit page for preparing ISO/IEC 27001:2022 internal audits. It offers a 16-item audit checklist with required evidence and a printable report, a nonconformity report (CAR) writer, and a log sanitizer that redacts IPs, emails, phone numbers and ID numbers in the browser. Navy, slate and gold enterprise look with a services and booking section.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5/700.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --font-sans: "IBM Plex Sans Thai", "Sarabun", "Leelawadee UI", "Tahoma", system-ui, sans-serif;
+    --color-navy-50: #eef2f8;
+    --color-navy-100: #d6dfee;
+    --color-navy-200: #aebfdc;
+    --color-navy-300: #7f97c2;
+    --color-navy-400: #5571a6;
+    --color-navy-500: #3a5489;
+    --color-navy-600: #2b4170;
+    --color-navy-700: #20325a;
+    --color-navy-800: #172645;
+    --color-navy-900: #0f1b33;
+    --color-navy-950: #091224;
+    --color-gold-50: #fdf8ec;
+    --color-gold-100: #f9ecc8;
+    --color-gold-200: #f2d68c;
+    --color-gold-300: #e9bd55;
+    --color-gold-400: #dca633;
+    --color-gold-500: #c48a1c;
+    --color-gold-600: #a26c15;
+    --color-gold-700: #7f5214;
+  }
+</style>
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(220,166,51,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(220,166,51,0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .tab-scroll::-webkit-scrollbar { display: none; }
+  .tab-scroll { scrollbar-width: none; }
+  textarea, input, select { font-family: inherit; }
+  .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+  #print-root { display: none; }
+  @media print {
+    @page { size: A4; margin: 14mm 14mm 16mm 14mm; }
+    body > *:not(#print-root) { display: none !important; }
+    #print-root { display: block !important; color: #000; font-size: 11pt; line-height: 1.5; }
+    #print-root table { width: 100%; border-collapse: collapse; }
+    #print-root th, #print-root td { border: 1px solid #555; padding: 5px 7px; vertical-align: top; text-align: left; }
+    #print-root th { background: #e8ecf3 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #print-root tr { page-break-inside: avoid; }
+    #print-root h1 { font-size: 15pt; font-weight: 700; text-align: center; margin: 0 0 4px; }
+    #print-root h2 { font-size: 12pt; font-weight: 700; margin: 16px 0 6px; border-bottom: 1.5px solid #091224; padding-bottom: 2px; }
+    #print-root .sub { text-align: center; font-size: 10pt; margin-bottom: 12px; }
+    #print-root .sig { display: flex; justify-content: space-between; gap: 18px; margin-top: 36px; page-break-inside: avoid; }
+    #print-root .sig div { flex: 1; text-align: center; font-size: 10pt; }
+    #print-root .foot { margin-top: 18px; font-size: 8.5pt; color: #444; }
+  }
+</style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans">
+
+<!-- ===================== NAV ===================== -->
+<header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur border-b border-gold-500/20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+    <a href="#top" class="flex items-center gap-2.5 min-w-0">
+      <span class="grid place-items-center w-8 h-8 rounded-md bg-gradient-to-br from-gold-300 to-gold-500 text-navy-950 shrink-0">
+        <svg viewBox="0 0 24 24" class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </span>
+      <span class="text-white font-semibold tracking-tight truncate">ISO 27001:2022 <span class="text-gold-300">Audit & QA Hub</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm text-navy-100">
+      <a href="#tools" class="hover:text-gold-300">เครื่องมือ</a>
+      <a href="#services" class="hover:text-gold-300">บริการ</a>
+      <a href="#contact" class="hover:text-gold-300">ติดต่อ</a>
+    </nav>
+    <a href="#contact" class="text-xs sm:text-sm font-semibold bg-gold-400 hover:bg-gold-300 text-navy-950 px-3 py-1.5 rounded-md whitespace-nowrap">จองคิวสอบทาน</a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="top" class="relative overflow-hidden bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 text-white">
+  <div class="absolute inset-0 hero-grid"></div>
+  <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl"></div>
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-20">
+    <div class="inline-flex items-center gap-2 text-xs sm:text-sm px-3 py-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 text-emerald-200 mb-6">
+      <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+      ทำงานในเบราว์เซอร์ 100% — ข้อมูลไม่ถูกส่งออกไปที่ใด
+    </div>
+    <p class="text-gold-300 font-semibold tracking-wide text-sm sm:text-base mb-3">ISO/IEC 27001:2022 INTERNAL AUDIT & QA HUB</p>
+    <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-bold leading-snug sm:leading-tight max-w-4xl">
+      เครื่องมือช่วยวางแผนตรวจประเมินภายใน ISO/IEC 27001:2022
+      <span class="block text-navy-100 font-medium text-lg sm:text-2xl lg:text-[1.75rem] mt-2">และบริการสอบทานคุณภาพงานตรวจ <span class="text-gold-300">(Independent Audit Review)</span></span>
+    </h1>
+    <p class="mt-5 text-navy-100/90 max-w-2xl leading-relaxed">
+      Checklist พร้อมตัวอย่างหลักฐานที่ต้องขอตรวจ ตัวช่วยเขียนใบแจ้งข้อบกพร่อง (CAR) ภาษาทางการ และเครื่องมือปกปิดข้อมูลลับใน Log ก่อนแนบกระดาษทำการ ออกแบบสำหรับทีม IT Audit มือใหม่และองค์กรที่กำลังเตรียมรับการตรวจจาก CB
+    </p>
+
+    <div class="mt-8 grid sm:grid-cols-3 gap-3 max-w-4xl">
+      <div class="rounded-xl border border-gold-400/40 bg-navy-950/50 p-4 flex gap-3 items-start">
+        <span class="grid place-items-center w-10 h-10 rounded-lg bg-gold-400/15 text-gold-300 shrink-0">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>
+        </span>
+        <div>
+          <p class="text-[11px] font-bold tracking-widest text-gold-300">CERTIFIED</p>
+          <p class="text-sm font-semibold leading-snug">CQI & IRCA Certified ISO/IEC 27001:2022 Lead Auditor</p>
+        </div>
+      </div>
+      <div class="rounded-xl border border-gold-400/40 bg-navy-950/50 p-4 flex gap-3 items-start">
+        <span class="grid place-items-center w-10 h-10 rounded-lg bg-gold-400/15 text-gold-300 shrink-0">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <div>
+          <p class="text-[11px] font-bold tracking-widest text-gold-300">CERTIFIED</p>
+          <p class="text-sm font-semibold leading-snug">EC-Council Certified Security Specialist (ECSS)</p>
+        </div>
+      </div>
+      <div class="rounded-xl border border-navy-400/40 bg-navy-950/50 p-4 flex gap-3 items-start">
+        <span class="grid place-items-center w-10 h-10 rounded-lg bg-navy-400/20 text-navy-100 shrink-0">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5"/></svg>
+        </span>
+        <div>
+          <p class="text-[11px] font-bold tracking-widest text-navy-200">TRAINED</p>
+          <p class="text-sm font-semibold leading-snug">ITIL 4 Foundation & Advanced Cybersecurity</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-9 flex flex-col sm:flex-row gap-3">
+      <a href="#contact" class="inline-flex justify-center items-center gap-2 bg-gold-400 hover:bg-gold-300 text-navy-950 font-semibold px-5 py-3 rounded-lg shadow-lg shadow-gold-500/20">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        จองคิวสอบทานรายงาน Audit (นอกเวลาราชการ / ออนไลน์)
+      </a>
+      <a href="#tools" class="inline-flex justify-center items-center gap-2 border border-navy-300/40 hover:border-gold-300 hover:text-gold-200 text-white font-medium px-5 py-3 rounded-lg">
+        เริ่มใช้เครื่องมือฟรี
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TOOLS ===================== -->
+<main id="tools" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 scroll-mt-14">
+  <div class="mb-6">
+    <p class="text-gold-600 font-semibold text-sm tracking-wide">AUDITOR TOOLKIT</p>
+    <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 mt-1">ชุดเครื่องมือเตรียมการตรวจประเมินภายใน</h2>
+  </div>
+
+  <div class="tab-scroll flex gap-1 overflow-x-auto border-b border-slate-300" role="tablist">
+    <button class="tab-btn shrink-0 px-4 py-3 text-sm font-semibold border-b-2 -mb-px" data-tab="checklist" role="tab">
+      <span class="text-gold-600 mr-1">01</span> Smart Audit Checklist
+    </button>
+    <button class="tab-btn shrink-0 px-4 py-3 text-sm font-semibold border-b-2 -mb-px" data-tab="car" role="tab">
+      <span class="text-gold-600 mr-1">02</span> CAR & Observation Writer
+    </button>
+    <button class="tab-btn shrink-0 px-4 py-3 text-sm font-semibold border-b-2 -mb-px" data-tab="sanitizer" role="tab">
+      <span class="text-gold-600 mr-1">03</span> Log & Evidence Sanitizer
+    </button>
+  </div>
+
+  <!-- ---------- TAB 1: CHECKLIST ---------- -->
+  <section id="panel-checklist" class="tab-panel pt-6">
+    <div class="grid lg:grid-cols-[1fr_320px] gap-6 items-start">
+      <div class="min-w-0">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 mb-5">
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <h3 class="font-semibold text-navy-900">ข้อมูลการตรวจประเมิน <span class="text-slate-400 font-normal text-sm">(ใช้ในหัวรายงาน)</span></h3>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <label class="text-sm">
+              <span class="text-slate-600">หน่วยรับตรวจ / องค์กร</span>
+              <input id="m-org" class="meta-in mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-300" placeholder="เช่น ฝ่ายเทคโนโลยีสารสนเทศ">
+            </label>
+            <label class="text-sm">
+              <span class="text-slate-600">ขอบเขตการตรวจ</span>
+              <input id="m-scope" class="meta-in mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-300" placeholder="เช่น ระบบ Core Banking และ Data Center">
+            </label>
+            <label class="text-sm">
+              <span class="text-slate-600">หัวหน้าผู้ตรวจ / คณะผู้ตรวจ</span>
+              <input id="m-auditor" class="meta-in mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-300" placeholder="ชื่อผู้ตรวจประเมิน">
+            </label>
+            <label class="text-sm">
+              <span class="text-slate-600">วันที่ตรวจประเมิน</span>
+              <input id="m-date" type="date" class="meta-in mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-300">
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="text-sm text-slate-500 mr-1">กรอง:</span>
+          <div id="filters" class="flex flex-wrap gap-2"></div>
+          <button id="copy-all-ev" class="ml-auto text-sm inline-flex items-center gap-1.5 text-navy-700 hover:text-gold-600 font-medium">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>
+            คัดลอกรายการขอเอกสารทั้งหมด
+          </button>
+        </div>
+
+        <div id="checklist" class="space-y-4"></div>
+      </div>
+
+      <!-- Summary -->
+      <aside class="lg:sticky lg:top-20 space-y-4">
+        <div class="bg-navy-900 text-white rounded-xl p-5 border border-navy-700">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">สรุปผลการตรวจ</h3>
+            <span id="progress-text" class="text-xs text-navy-200">0/16</span>
+          </div>
+          <div class="h-1.5 bg-navy-700 rounded-full mt-2 overflow-hidden"><div id="progress-bar" class="h-full bg-gold-400 transition-all" style="width:0%"></div></div>
+
+          <div class="flex items-center gap-4 mt-5">
+            <div class="relative w-24 h-24 shrink-0">
+              <svg viewBox="0 0 100 100" class="w-24 h-24 -rotate-90">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#20325a" stroke-width="10"/>
+                <circle id="ring" cx="50" cy="50" r="42" fill="none" stroke="#dca633" stroke-width="10" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9" style="transition:stroke-dashoffset .4s"/>
+              </svg>
+              <div class="absolute inset-0 grid place-items-center">
+                <span id="readiness" class="text-2xl font-bold">–</span>
+              </div>
+            </div>
+            <div>
+              <p class="text-sm text-navy-100">ความพร้อม (Readiness)</p>
+              <p id="readiness-label" class="text-xs text-navy-300 mt-1 leading-relaxed">เลือกผลการตรวจในแต่ละข้อเพื่อคำนวณ</p>
+            </div>
+          </div>
+          <p class="text-[11px] text-navy-300 mt-3 leading-relaxed">สูตร: (สอดคล้อง + ข้อสังเกต) ÷ (ข้อที่ประเมินแล้ว − N/A) × 100</p>
+
+          <div id="counts" class="grid grid-cols-2 gap-2 mt-4"></div>
+          <div id="complete-note" class="hidden mt-4 text-xs rounded-md bg-emerald-400/10 border border-emerald-400/30 text-emerald-200 px-3 py-2">ประเมินครบทั้ง 16 ข้อแล้ว พร้อมพิมพ์รายงาน</div>
+
+          <button id="print-btn" class="mt-4 w-full inline-flex justify-center items-center gap-2 bg-gold-400 hover:bg-gold-300 text-navy-950 font-semibold py-2.5 rounded-lg">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+            พิมพ์ / บันทึกผลเป็น PDF
+          </button>
+          <p class="text-[11px] text-navy-300 mt-2 text-center">ในหน้าต้นแบบบางแห่งอาจพิมพ์ไม่ได้ — เปิดไฟล์ HTML โดยตรงแล้วกด Ctrl+P / ⌘+P</p>
+          <button id="reset-btn" class="mt-2 w-full text-xs text-navy-300 hover:text-rose-300 py-1">ล้างผลการประเมินทั้งหมด</button>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 text-xs text-slate-600 leading-relaxed">
+          <p class="font-semibold text-navy-900 text-sm mb-1">เกณฑ์การจัดระดับ</p>
+          <p><b class="text-rose-700">Major NC</b> — ขาดการปฏิบัติตามข้อกำหนดทั้งข้อ หรือล้มเหลวเชิงระบบ</p>
+          <p class="mt-1"><b class="text-amber-700">Minor NC</b> — ไม่สอดคล้องบางส่วน/กรณีเฉพาะ ไม่กระทบระบบโดยรวม</p>
+          <p class="mt-1"><b class="text-sky-700">Observation</b> — ยังไม่ผิดข้อกำหนด แต่มีแนวโน้มนำไปสู่ข้อบกพร่อง</p>
+          <p class="mt-2 text-slate-400">ผลการประเมินบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ---------- TAB 2: CAR WRITER ---------- -->
+  <section id="panel-car" class="tab-panel pt-6 hidden">
+    <div class="grid lg:grid-cols-2 gap-6 items-start">
+      <form id="car-form" class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-4" onsubmit="return false;">
+        <div>
+          <p class="text-sm font-semibold text-navy-900 mb-2">ประเภทข้อตรวจพบ</p>
+          <div class="grid grid-cols-3 gap-2" id="car-type">
+            <label class="cursor-pointer"><input type="radio" name="ctype" value="major" class="peer sr-only"><span class="block text-center text-sm rounded-lg border border-slate-300 px-2 py-2 peer-checked:bg-rose-50 peer-checked:border-rose-500 peer-checked:text-rose-800 font-medium">Major NC</span></label>
+            <label class="cursor-pointer"><input type="radio" name="ctype" value="minor" class="peer sr-only" checked><span class="block text-center text-sm rounded-lg border border-slate-300 px-2 py-2 peer-checked:bg-amber-50 peer-checked:border-amber-500 peer-checked:text-amber-800 font-medium">Minor NC</span></label>
+            <label class="cursor-pointer"><input type="radio" name="ctype" value="obs" class="peer sr-only"><span class="block text-center text-sm rounded-lg border border-slate-300 px-2 py-2 peer-checked:bg-sky-50 peer-checked:border-sky-500 peer-checked:text-sky-800 font-medium">Observation</span></label>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="text-sm">
+            <span class="text-slate-600">ข้อกำหนดที่อ้างอิง <span class="text-rose-600">*</span></span>
+            <input id="c-ref" list="ref-list" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-300" placeholder="เช่น Clause 9.2 หรือ A.5.15">
+            <datalist id="ref-list"></datalist>
+            <span id="c-ref-hint" class="block text-xs text-navy-600 mt-1 min-h-4"></span>
+          </label>
+          <label class="text-sm">
+            <span class="text-slate-600">หน่วยงาน / ระบบที่ตรวจ</span>
+            <input id="c-area" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-300" placeholder="เช่น ฝ่ายปฏิบัติการคอมพิวเตอร์">
+          </label>
+        </div>
+        <label class="text-sm block">
+          <span class="text-slate-600">ข้อกำหนดระบุว่า (Requirement) <span class="text-slate-400">— ไม่บังคับ</span></span>
+          <input id="c-req" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-300" placeholder="เช่น องค์กรต้องทบทวนสิทธิ์การเข้าถึงตามรอบระยะเวลาที่กำหนด">
+        </label>
+        <label class="text-sm block">
+          <span class="text-slate-600">สิ่งที่ตรวจพบจริง (Objective Evidence) <span class="text-rose-600">*</span></span>
+          <textarea id="c-ev" rows="4" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-300" placeholder="ระบุข้อเท็จจริงที่ตรวจสอบได้: อะไร ที่ไหน เมื่อใด จำนวนตัวอย่างเท่าใด"></textarea>
+        </label>
+        <label class="text-sm block">
+          <span class="text-slate-600">สาเหตุ / ผลกระทบ</span>
+          <textarea id="c-cause" rows="3" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-300" placeholder="เช่น อาจทำให้ผู้ที่พ้นสภาพยังเข้าถึงข้อมูลลูกค้าได้"></textarea>
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="text-sm">
+            <span class="text-slate-600">วันที่ตรวจพบ</span>
+            <input id="c-date" type="date" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-300">
+          </label>
+          <label class="text-sm">
+            <span class="text-slate-600">กำหนดส่งแผนแก้ไข (วัน)</span>
+            <input id="c-days" type="number" min="1" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-300" placeholder="ค่าเริ่มต้นตามประเภท">
+          </label>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button id="car-gen" class="inline-flex items-center gap-2 bg-navy-800 hover:bg-navy-700 text-white font-semibold px-4 py-2.5 rounded-lg">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>
+            สร้างข้อความรายงาน
+          </button>
+          <button id="car-sample" class="px-4 py-2.5 rounded-lg border border-slate-300 text-sm hover:border-gold-400">ใส่ตัวอย่าง</button>
+          <button id="car-clear" class="px-4 py-2.5 rounded-lg text-sm text-slate-500 hover:text-rose-600">ล้างฟอร์ม</button>
+        </div>
+        <p id="car-err" class="text-sm text-rose-600 hidden"></p>
+      </form>
+
+      <div class="space-y-4">
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-3 bg-navy-900 text-white">
+            <span class="font-semibold text-sm">ร่างข้อความรายงาน (Nonconformity Report)</span>
+            <button id="car-copy" class="text-xs inline-flex items-center gap-1.5 bg-gold-400 hover:bg-gold-300 text-navy-950 font-semibold px-3 py-1.5 rounded-md disabled:opacity-40" disabled>
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>
+              คัดลอก
+            </button>
+          </div>
+          <div id="car-out" class="p-4 sm:p-5 text-[15px] leading-relaxed min-h-64 text-slate-400">กรอกแบบฟอร์มด้านซ้าย แล้วกด “สร้างข้อความรายงาน”</div>
+        </div>
+        <div class="bg-gold-50 border border-gold-200 rounded-xl p-4 text-sm text-slate-700 leading-relaxed">
+          <p class="font-semibold text-gold-700 mb-1">หลักเขียน Objective Evidence ให้ “ยืนได้”</p>
+          <ul class="list-disc pl-5 space-y-0.5">
+            <li>เขียนเฉพาะข้อเท็จจริงที่ตรวจสอบซ้ำได้ ไม่ใส่ความเห็นหรือคำตัดสิน</li>
+            <li>ระบุแหล่งที่มา: ชื่อเอกสาร/ระบบ, วันที่, เลขที่อ้างอิง</li>
+            <li>ระบุขนาดตัวอย่าง เช่น “สุ่มตรวจ 25 รายการ พบ 3 รายการ”</li>
+            <li>อ้างข้อกำหนดเพียงข้อเดียวที่ตรงที่สุดต่อหนึ่งข้อตรวจพบ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- TAB 3: SANITIZER ---------- -->
+  <section id="panel-sanitizer" class="tab-panel pt-6 hidden">
+    <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mb-4 text-sm">
+        <span class="font-semibold text-navy-900">ปกปิดข้อมูล:</span>
+        <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="s-opt accent-navy-700" value="ip" checked> IP Address (v4/v6)</label>
+        <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="s-opt accent-navy-700" value="email" checked> Email</label>
+        <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="s-opt accent-navy-700" value="phone" checked> เบอร์โทรศัพท์ไทย</label>
+        <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="s-opt accent-navy-700" value="nid" checked> เลขบัตรประชาชน</label>
+        <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="s-opt accent-navy-700" value="mac"> MAC Address</label>
+        <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="s-opt accent-navy-700" value="secret"> password= / token=</label>
+        <label class="inline-flex items-center gap-1.5 sm:ml-auto text-slate-600"><input type="checkbox" id="s-label" class="accent-gold-500"> ระบุประเภท เช่น [REDACTED-IP]</label>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-4">
+        <label class="block">
+          <span class="text-sm text-slate-600">วาง Log / Config ต้นฉบับ</span>
+          <textarea id="s-in" rows="14" class="mono mt-1 w-full text-[13px] rounded-md border border-slate-300 px-3 py-2 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-gold-300" placeholder="วางข้อความที่นี่..."></textarea>
+        </label>
+        <label class="block">
+          <span class="text-sm text-slate-600">ผลลัพธ์หลังปกปิด</span>
+          <textarea id="s-out" rows="14" readonly class="mono mt-1 w-full text-[13px] rounded-md border border-navy-200 px-3 py-2 bg-navy-50/50 focus:outline-none"></textarea>
+        </label>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 mt-4">
+        <button id="s-run" class="inline-flex items-center gap-2 bg-navy-800 hover:bg-navy-700 text-white font-semibold px-4 py-2.5 rounded-lg">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7z"/><path d="M4 4l16 16"/></svg>
+          ปกปิดข้อมูลลับ (Sanitize)
+        </button>
+        <button id="s-copy" class="px-4 py-2.5 rounded-lg border border-slate-300 text-sm hover:border-gold-400">คัดลอกผลลัพธ์</button>
+        <button id="s-dl" class="px-4 py-2.5 rounded-lg border border-slate-300 text-sm hover:border-gold-400">ดาวน์โหลด .txt</button>
+        <button id="s-sample" class="px-4 py-2.5 rounded-lg text-sm text-navy-700 hover:text-gold-600">ใส่ Log ตัวอย่าง</button>
+        <button id="s-clear" class="px-4 py-2.5 rounded-lg text-sm text-slate-500 hover:text-rose-600">ล้าง</button>
+        <div id="s-stats" class="w-full sm:w-auto sm:ml-auto flex flex-wrap gap-2 text-xs"></div>
+      </div>
+      <p class="mt-4 text-xs text-slate-500 leading-relaxed">
+        การประมวลผลทั้งหมดเกิดขึ้นในเบราว์เซอร์ของคุณ ไม่มีการส่งข้อความไปยังเซิร์ฟเวอร์ใด ๆ — อย่างไรก็ตาม Regex อาจไม่ครอบคลุมทุกรูปแบบ (เช่น ชื่อบุคคล เลขบัญชี hostname ภายใน) ควรอ่านทวนผลลัพธ์ก่อนแนบในกระดาษทำการทุกครั้ง
+      </p>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== SERVICES ===================== -->
+<section id="services" class="bg-white border-y border-slate-200 scroll-mt-14">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+      <div>
+        <p class="text-gold-600 font-semibold text-sm tracking-wide">PROFESSIONAL SERVICES</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 mt-1">แพ็กเกจบริการสำหรับทีม Audit ภายใน</h2>
+        <p class="text-slate-600 mt-2 max-w-2xl">เพิ่มความมั่นใจก่อนวันตรวจจริงจาก Certification Body ด้วยมุมมองของ ISO/IEC 27001:2022 Lead Auditor ที่ได้รับการรับรอง</p>
+      </div>
+      <button type="button" class="open-sow shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 border border-navy-300 hover:border-gold-500 hover:text-gold-700 px-4 py-2.5 rounded-lg">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+        ดูเงื่อนไขขอบเขตงาน (Scope of Work & Disclaimer)
+      </button>
+    </div>
+
+    <!-- Package cards -->
+    <div class="grid md:grid-cols-2 gap-5 mt-10 items-stretch">
+      <article class="rounded-2xl border border-slate-300 bg-white p-6 flex flex-col">
+        <p class="text-[11px] font-bold tracking-widest text-navy-500">PACKAGE 1</p>
+        <h3 class="text-xl font-bold text-navy-900 mt-1">Pre-Audit Consultation</h3>
+        <p class="text-sm text-slate-600 mt-1">ปรึกษาก่อนเริ่มตรวจ — รู้ว่าต้องเตรียมอะไร ก่อนเสียเวลาเตรียมผิดจุด</p>
+        <div class="mt-5 flex items-baseline gap-1.5 flex-wrap">
+          <span class="text-xs text-slate-500">เริ่มต้น</span>
+          <span class="text-3xl font-bold text-navy-900 whitespace-nowrap">3,500 – 5,000</span>
+          <span class="text-sm text-slate-600">บาท</span>
+        </div>
+        <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
+          <li class="flex gap-2.5"><span class="text-gold-600 font-bold">✓</span> ประชุมออนไลน์ 2 ชั่วโมง</li>
+          <li class="flex gap-2.5"><span class="text-gold-600 font-bold">✓</span> วิเคราะห์ Gap เบื้องต้นเทียบข้อกำหนด</li>
+          <li class="flex gap-2.5"><span class="text-gold-600 font-bold">✓</span> แนะนำการเตรียมหลักฐาน Clause 4–10 และ Annex A</li>
+        </ul>
+        <div class="mt-auto pt-6">
+          <a href="#contact" data-service="Package 1: Pre-Audit Consultation" class="svc-cta block text-center border-2 border-navy-800 text-navy-800 hover:bg-navy-800 hover:text-white font-semibold py-3 rounded-lg">เลือกแพ็กเกจนี้</a>
+        </div>
+      </article>
+
+      <article class="relative rounded-2xl border-2 border-gold-400 bg-gradient-to-b from-navy-900 to-navy-950 text-white p-6 flex flex-col shadow-xl shadow-navy-900/20">
+        <span class="absolute -top-3.5 right-6 inline-flex items-center gap-1 text-xs font-bold bg-gold-400 text-navy-950 px-3 py-1 rounded-full shadow">
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>
+          แนะนำ / Most Popular
+        </span>
+        <p class="text-[11px] font-bold tracking-widest text-gold-300">PACKAGE 2</p>
+        <h3 class="text-xl font-bold mt-1">Independent Internal Audit Review & Sign-off</h3>
+        <p class="text-sm text-navy-200 mt-1">สอบทานงานตรวจทั้งชุด พร้อมลงนามรับรองคุณภาพในฐานะผู้สอบทานอิสระ</p>
+        <div class="mt-5 flex items-baseline gap-1.5 flex-wrap">
+          <span class="text-xs text-navy-300">เริ่มต้น</span>
+          <span class="text-3xl font-bold text-gold-300 whitespace-nowrap">8,500 – 15,000</span>
+          <span class="text-sm text-navy-200">บาท</span>
+        </div>
+        <ul class="mt-5 space-y-2.5 text-sm text-navy-50">
+          <li class="flex gap-2.5"><span class="text-gold-300 font-bold">✓</span> สอบทานกระดาษทำการและหลักฐานทั้งหมด</li>
+          <li class="flex gap-2.5"><span class="text-gold-300 font-bold">✓</span> ตรวจคุณภาพใบ CAR / Observation และการจัดระดับ</li>
+          <li class="flex gap-2.5"><span class="text-gold-300 font-bold">✓</span> ประชุมสรุปผลออนไลน์ 1.5 ชั่วโมง</li>
+          <li class="flex gap-2.5"><span class="text-gold-300 font-bold">✓</span> ลงนามรับรองในฐานะผู้สอบทานอิสระ (Independent Reviewer Sign-off)</li>
+          <li class="flex gap-2.5"><span class="text-gold-300 font-bold">✓</span> ระยะเวลาสอบทาน 3–5 วันทำการ</li>
+        </ul>
+        <div class="mt-auto pt-6">
+          <a href="#contact" data-service="Package 2: Independent Internal Audit Review & Sign-off" class="svc-cta block text-center bg-gold-400 hover:bg-gold-300 text-navy-950 font-semibold py-3 rounded-lg">จองคิวแพ็กเกจนี้</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="mt-10 rounded-2xl border border-slate-200 overflow-hidden">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-navy-900 text-white">
+            <th class="text-left font-semibold px-3 sm:px-5 py-3.5 w-[42%]">เปรียบเทียบรายละเอียด</th>
+            <th class="text-center font-semibold px-2 sm:px-4 py-3.5">Pre-Audit<br class="sm:hidden"> Consultation</th>
+            <th class="text-center font-semibold px-2 sm:px-4 py-3.5 bg-navy-800 text-gold-300">Review &<br class="sm:hidden"> Sign-off</th>
+          </tr>
+        </thead>
+        <tbody id="cmp-body" class="divide-y divide-slate-200"></tbody>
+      </table>
+    </div>
+    <p class="text-xs text-slate-500 mt-3">ราคาสุดท้ายขึ้นอยู่กับขนาดขอบเขต ISMS และปริมาณกระดาษทำการ โดยจะแจ้งใบเสนอราคาและยืนยันขอบเขตงานก่อนเริ่มงานทุกครั้ง</p>
+
+    <!-- Working hours + trust -->
+    <div class="mt-8 grid md:grid-cols-[1.4fr_1fr] gap-5">
+      <div class="rounded-2xl bg-gold-50 border border-gold-200 p-5 sm:p-6">
+        <div class="flex items-center gap-3">
+          <span class="grid place-items-center w-10 h-10 rounded-lg bg-navy-900 text-gold-300 shrink-0">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <div>
+            <p class="text-[11px] font-bold tracking-widest text-gold-700">WORKING HOURS</p>
+            <h3 class="font-bold text-navy-900">ช่วงเวลาให้บริการ</h3>
+          </div>
+        </div>
+        <p class="mt-4 text-sm text-slate-700">ให้บริการผ่านระบบออนไลน์ 100% <span class="whitespace-nowrap font-semibold text-navy-800">(Zoom / MS Teams)</span></p>
+        <div class="mt-3 grid sm:grid-cols-2 gap-3">
+          <div class="rounded-lg bg-white border border-gold-200 px-4 py-3">
+            <p class="text-xs text-slate-500">วันจันทร์ – ศุกร์</p>
+            <p class="text-lg font-bold text-navy-900 whitespace-nowrap">18.30 – 21.00 น.</p>
+          </div>
+          <div class="rounded-lg bg-white border border-gold-200 px-4 py-3">
+            <p class="text-xs text-slate-500">วันเสาร์ – อาทิตย์</p>
+            <p class="text-lg font-bold text-navy-900 whitespace-nowrap">08.30 – 20.30 น.</p>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col">
+        <h3 class="font-bold text-navy-900">ความโปร่งใสและจรรยาบรรณ</h3>
+        <ul class="mt-3 space-y-2 text-sm text-slate-700">
+          <li class="flex gap-2"><span class="text-navy-500">▸</span> ลงนาม NDA ก่อนรับเอกสารทุกครั้ง</li>
+          <li class="flex gap-2"><span class="text-navy-500">▸</span> ไม่รับงานที่มีความขัดแย้งทางผลประโยชน์</li>
+          <li class="flex gap-2"><span class="text-navy-500">▸</span> Sign-off รับรองคุณภาพงานตรวจภายใน มิใช่ใบรับรองจาก CB</li>
+        </ul>
+        <button type="button" class="open-sow mt-auto pt-4 text-left text-sm font-semibold text-gold-700 hover:text-navy-800 underline underline-offset-4">อ่านเงื่อนไขฉบับเต็ม →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOW MODAL ===================== -->
+<div id="sow-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="sow-title">
+  <div class="sow-close absolute inset-0 bg-navy-950/70 backdrop-blur-sm"></div>
+  <div class="relative mx-auto my-4 sm:my-10 w-[calc(100%-1.5rem)] max-w-2xl max-h-[calc(100vh-2rem)] sm:max-h-[calc(100vh-5rem)] flex flex-col bg-white rounded-2xl shadow-2xl overflow-hidden">
+    <div class="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 bg-navy-900 text-white border-b-2 border-gold-400">
+      <div>
+        <p class="text-[11px] font-bold tracking-widest text-gold-300">TERMS OF ENGAGEMENT</p>
+        <h3 id="sow-title" class="text-lg font-bold">ขอบเขตงานและข้อจำกัดความรับผิดชอบ</h3>
+        <p class="text-xs text-navy-200">Scope of Work & Disclaimer</p>
+      </div>
+      <button type="button" class="sow-close grid place-items-center w-11 h-11 -mr-2 rounded-lg hover:bg-white/10 text-navy-100" aria-label="ปิด">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="overflow-y-auto px-5 sm:px-6 py-5 text-sm text-slate-700 leading-relaxed space-y-5">
+      <section>
+        <h4 class="font-bold text-navy-900 mb-1.5">1. ขอบเขตงาน (Scope of Work)</h4>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><b>Package 1:</b> ให้คำปรึกษาผ่านการประชุมออนไลน์ 2 ชั่วโมง วิเคราะห์ Gap เบื้องต้นจากข้อมูลที่ผู้รับบริการนำเสนอ และแนะนำแนวทางเตรียมหลักฐานตาม Clause 4–10 และ Annex A</li>
+          <li><b>Package 2:</b> สอบทานกระดาษทำการ หลักฐาน และใบ CAR / Observation ตามชุดเอกสารที่ได้รับ จัดทำบันทึกผลการสอบทาน ประชุมสรุปผล 1.5 ชั่วโมง และลงนามในฐานะผู้สอบทานอิสระ ภายใน 3–5 วันทำการนับจากวันที่ได้รับเอกสารครบถ้วน</li>
+          <li>ขอบเขตจำกัดเฉพาะเอกสารและข้อมูลที่ผู้รับบริการส่งมอบ ไม่รวมการเข้าตรวจสถานที่ การทดสอบระบบ การทำ Penetration Test หรือการจัดทำเอกสาร ISMS แทนองค์กร</li>
+          <li>งานนอกเหนือจากที่ระบุ หรือเอกสารที่ส่งเพิ่มเติมหลังเริ่มงาน จะแจ้งขอบเขตและค่าบริการเพิ่มเติมเป็นลายลักษณ์อักษรก่อนดำเนินการ</li>
+        </ul>
+      </section>
+      <section>
+        <h4 class="font-bold text-navy-900 mb-1.5">2. การรักษาความลับ (Confidentiality & NDA)</h4>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>ยินดีลงนามข้อตกลงรักษาความลับ (NDA) ตามแบบขององค์กรผู้รับบริการ ก่อนรับเอกสารใด ๆ</li>
+          <li>ขอให้ปกปิดข้อมูลส่วนบุคคลและข้อมูลลับ (เช่น IP Address, เลขบัตรประชาชน, รหัสผ่าน) ก่อนส่งเอกสาร — สามารถใช้แท็บ Log & Evidence Sanitizer ในหน้านี้</li>
+          <li>เอกสารจะถูกใช้เพื่อการสอบทานตามขอบเขตงานนี้เท่านั้น ไม่เปิดเผยต่อบุคคลภายนอก และจะลบหรือทำลายเมื่อส่งมอบงานเสร็จ ตามระยะเวลาที่ตกลงใน NDA</li>
+        </ul>
+      </section>
+      <section class="rounded-xl border border-gold-300 bg-gold-50 p-4">
+        <h4 class="font-bold text-gold-700 mb-1.5">3. ขอบเขตของการลงนามรับรอง (Sign-off Limitation)</h4>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>การลงนามเป็นการ<b>ยืนยันคุณภาพของงานตรวจประเมินภายใน</b> ได้แก่ ความครบถ้วนของหลักฐาน ความสอดคล้องของข้อตรวจพบกับข้อกำหนด และความเหมาะสมของการจัดระดับ ณ วันที่สอบทาน</li>
+          <li>การลงนาม<b>มิใช่การออกใบรับรอง (Certification)</b> และมิได้กระทำในนามของ Certification Body (CB) หรือหน่วยรับรองใด</li>
+          <li>ไม่รับประกันผลการตรวจประเมินของ CB เนื่องจากผลขึ้นอยู่กับการปฏิบัติงานจริงขององค์กร ณ วันตรวจและดุลยพินิจของผู้ตรวจจาก CB</li>
+          <li>ความถูกต้องและความแท้จริงของเอกสารและหลักฐานเป็นความรับผิดชอบขององค์กรผู้รับบริการ</li>
+        </ul>
+      </section>
+      <section>
+        <h4 class="font-bold text-navy-900 mb-1.5">4. ความเป็นอิสระและจรรยาบรรณวิชาชีพ</h4>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>ไม่รับสอบทานงานที่ผู้ให้บริการมีส่วนร่วมจัดทำ หรือองค์กรที่มีความขัดแย้งทางผลประโยชน์ เพื่อรักษาความเป็นอิสระของการสอบทาน</li>
+          <li>ให้ความเห็นอย่างตรงไปตรงมาบนพื้นฐานของหลักฐาน โดยค่าบริการไม่ผูกกับผลการสอบทาน</li>
+          <li>ปฏิบัติงานโดยยึดหลักการตรวจประเมินตาม ISO 19011 ได้แก่ ความซื่อสัตย์ การนำเสนออย่างเป็นธรรม ความระมัดระวังรอบคอบ และการรักษาความลับ</li>
+        </ul>
+      </section>
+    </div>
+    <div class="flex flex-col-reverse sm:flex-row gap-2 sm:justify-end px-5 sm:px-6 py-4 border-t border-slate-200 bg-slate-50">
+      <button type="button" class="sow-close px-5 py-2.5 rounded-lg border border-slate-300 text-sm font-medium hover:border-navy-400">ปิด</button>
+      <button type="button" id="sow-accept" class="px-5 py-2.5 rounded-lg bg-gold-400 hover:bg-gold-300 text-navy-950 text-sm font-semibold">รับทราบเงื่อนไข และจองคิว</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="bg-gradient-to-b from-navy-900 to-navy-950 text-white scroll-mt-14">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid lg:grid-cols-2 gap-10">
+    <div>
+      <p class="text-gold-300 font-semibold text-sm tracking-wide">BOOK A REVIEW</p>
+      <h2 class="text-2xl sm:text-3xl font-bold mt-1">จองคิวสอบทานรายงาน Audit</h2>
+      <p class="text-navy-100 mt-3 leading-relaxed">ให้บริการออนไลน์ 100% ผ่าน Zoom / MS Teams นอกเวลาราชการ กรอกรายละเอียดเบื้องต้น แล้วส่งผ่านอีเมลหรือคัดลอกไปวางใน LINE — แบบฟอร์มนี้ไม่ส่งข้อมูลไปยังเซิร์ฟเวอร์ใด</p>
+      <div class="mt-6 flex flex-col sm:flex-row gap-3" id="contact-links"></div>
+      <p class="text-xs text-navy-300 mt-6 leading-relaxed">กรุณาอย่าแนบเอกสารที่มีข้อมูลลับในการติดต่อครั้งแรก — ใช้แท็บ “Log & Evidence Sanitizer” ปกปิดข้อมูลก่อนส่งตัวอย่างงาน</p>
+    </div>
+    <form id="book-form" class="bg-white text-slate-800 rounded-2xl p-5 sm:p-6 space-y-3" onsubmit="return false;">
+      <div class="grid sm:grid-cols-2 gap-3">
+        <label class="text-sm"><span class="text-slate-600">ชื่อผู้ติดต่อ</span><input id="b-name" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-300"></label>
+        <label class="text-sm"><span class="text-slate-600">องค์กร / ทีม</span><input id="b-org" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-300"></label>
+      </div>
+      <label class="text-sm block"><span class="text-slate-600">บริการที่สนใจ</span>
+        <select id="b-svc" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-gold-300">
+          <option value="Package 2: Independent Internal Audit Review & Sign-off">Package 2: Independent Internal Audit Review & Sign-off (แนะนำ)</option>
+          <option value="Package 1: Pre-Audit Consultation">Package 1: Pre-Audit Consultation</option>
+        </select>
+      </label>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <label class="text-sm"><span class="text-slate-600">วันที่สะดวก</span><input id="b-date" type="date" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-300"></label>
+        <label class="text-sm"><span class="text-slate-600">ช่วงเวลา</span>
+          <select id="b-time" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-gold-300"></select>
+        </label>
+      </div>
+      <p id="b-time-hint" class="text-xs text-slate-500"></p>
+      <label class="text-sm block"><span class="text-slate-600">ช่องทางประชุมออนไลน์</span>
+        <select id="b-plat" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-gold-300">
+          <option>Zoom</option><option>MS Teams</option>
+        </select>
+      </label>
+      <label class="text-sm block"><span class="text-slate-600">รายละเอียดงาน</span>
+        <textarea id="b-msg" rows="3" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-300" placeholder="เช่น ขอบเขต ISMS, จำนวนกระดาษทำการ, กำหนดวันตรวจจาก CB"></textarea>
+      </label>
+      <label class="flex items-start gap-2 text-xs text-slate-600">
+        <input id="b-ack" type="checkbox" class="mt-0.5 accent-navy-700">
+        <span>รับทราบ<button type="button" class="open-sow text-navy-700 underline underline-offset-2 font-medium mx-1">เงื่อนไขขอบเขตงานและข้อจำกัดความรับผิดชอบ</button>แล้ว</span>
+      </label>
+      <div class="flex flex-col sm:flex-row gap-2 pt-1">
+        <button id="b-mail" class="flex-1 bg-navy-800 hover:bg-navy-700 text-white font-semibold py-2.5 rounded-lg">ส่งผ่านอีเมล</button>
+        <button id="b-copy" class="flex-1 bg-gold-400 hover:bg-gold-300 text-navy-950 font-semibold py-2.5 rounded-lg">คัดลอกข้อความสำหรับ LINE</button>
+      </div>
+    </form>
+  </div>
+  <footer class="border-t border-navy-700">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-xs text-navy-300 flex flex-col sm:flex-row gap-2 justify-between">
+      <p>ISO 27001:2022 Internal Audit & QA Hub — เครื่องมือช่วยเตรียมการ ไม่ใช่สำเนาข้อกำหนดมาตรฐาน กรุณาอ้างอิงเอกสาร ISO/IEC 27001:2022 ฉบับลิขสิทธิ์</p>
+      <p>ไม่มีการเก็บหรือส่งข้อมูลออกนอกเบราว์เซอร์</p>
+    </div>
+  </footer>
+</section>
+
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-navy-950 text-white text-sm px-4 py-2.5 rounded-lg shadow-xl border border-gold-400/40 opacity-0 pointer-events-none transition-opacity"></div>
+
+<div id="print-root"></div>
+
+<script>
+/* =========================================================
+   ⚙️  CONFIG — แก้ไขช่องทางติดต่อตรงนี้
+   ========================================================= */
+const CONFIG = {
+  lineId:  "0825096472",                          // LINE ID ที่แสดงบนปุ่ม
+  lineUrl: "https://line.me/ti/p/EyvmtJQLMm",     // ลิงก์เพิ่มเพื่อน LINE
+  email:   "iso27001tc@gmail.com",                // อีเมลรับงาน
+};
+
+/* =========================================================
+   DATA — 16 Audit Items
+   ========================================================= */
+const THEMES = {
+  clause:   { label: "Clause 4–10", full: "ระบบบริหาร (Clause 4–10)", cls: "bg-navy-100 text-navy-800" },
+  org:      { label: "A.5 Organizational", full: "Annex A.5 Organizational", cls: "bg-indigo-100 text-indigo-800" },
+  people:   { label: "A.6 People", full: "Annex A.6 People", cls: "bg-teal-100 text-teal-800" },
+  physical: { label: "A.7 Physical", full: "Annex A.7 Physical", cls: "bg-stone-200 text-stone-800" },
+  tech:     { label: "A.8 Technological", full: "Annex A.8 Technological", cls: "bg-cyan-100 text-cyan-800" },
+};
+
+const ITEMS = [
+  { id:"C4", theme:"clause", ref:"Clause 4.1–4.4", title:"บริบทองค์กรและขอบเขต ISMS",
+    q:"องค์กรได้วิเคราะห์ประเด็นภายใน/ภายนอก (รวมถึงประเด็นการเปลี่ยนแปลงสภาพภูมิอากาศตาม Amd 1:2024) ระบุความต้องการของผู้มีส่วนได้ส่วนเสีย และกำหนดขอบเขต ISMS เป็นเอกสารที่ได้รับอนุมัติหรือไม่",
+    ev:["เอกสารขอบเขต ISMS (ISMS Scope Statement) ที่ได้รับอนุมัติ","ผลการวิเคราะห์บริบทองค์กร (ประเด็นภายใน–ภายนอก, SWOT/PESTLE)","ทะเบียนผู้มีส่วนได้ส่วนเสียและความต้องการ (Interested Parties Register)","แผนผัง Interface/Dependency ระหว่างขอบเขตกับหน่วยงานหรือผู้ให้บริการภายนอก"] },
+  { id:"C5", theme:"clause", ref:"Clause 5.1–5.3", title:"ภาวะผู้นำ นโยบาย และบทบาทหน้าที่",
+    q:"ผู้บริหารระดับสูงแสดงความมุ่งมั่นต่อ ISMS มีนโยบายความมั่นคงปลอดภัยสารสนเทศที่อนุมัติและสื่อสารแล้ว และมีการมอบหมายบทบาท ความรับผิดชอบ และอำนาจหน้าที่อย่างชัดเจนหรือไม่",
+    ev:["นโยบายความมั่นคงปลอดภัยสารสนเทศ (Information Security Policy) ที่ผู้บริหารลงนาม","หลักฐานการสื่อสารนโยบาย (อีเมล, Intranet, การลงนามรับทราบ)","คำสั่งแต่งตั้งคณะทำงาน ISMS / ผู้รับผิดชอบ และ RACI Matrix","หลักฐานการจัดสรรทรัพยากร เช่น งบประมาณหรือแผนอัตรากำลัง"] },
+  { id:"C6", theme:"clause", ref:"Clause 6.1–6.3, 8.1–8.3", title:"การประเมินและจัดการความเสี่ยง และ SoA",
+    q:"องค์กรมีระเบียบวิธีประเมินความเสี่ยงที่ให้ผลสม่ำเสมอ ดำเนินการประเมินตามรอบหรือเมื่อมีการเปลี่ยนแปลงสำคัญ จัดทำแผนจัดการความเสี่ยงและ Statement of Applicability ที่ครบถ้วน และกำหนดวัตถุประสงค์ด้านความมั่นคงปลอดภัยที่วัดผลได้หรือไม่",
+    ev:["ระเบียบวิธีและเกณฑ์การประเมินความเสี่ยง (Risk Assessment Methodology & Criteria)","ทะเบียนความเสี่ยง (Risk Register) ฉบับล่าสุดพร้อมเจ้าของความเสี่ยง","แผนจัดการความเสี่ยง (Risk Treatment Plan) และหลักฐานการยอมรับความเสี่ยงคงเหลือ","Statement of Applicability (SoA) ครบ 93 controls พร้อมเหตุผลการเลือก/ยกเว้น","วัตถุประสงค์ ISMS (IS Objectives) และแผนการวัดผล","บันทึกการวางแผนการเปลี่ยนแปลง ISMS (Clause 6.3)"] },
+  { id:"C7", theme:"clause", ref:"Clause 7.1–7.5", title:"การสนับสนุน: ความสามารถ ความตระหนัก และการควบคุมเอกสาร",
+    q:"บุคลากรที่ปฏิบัติงานใน ISMS มีความสามารถตามที่กำหนดพร้อมหลักฐาน ได้รับการสร้างความตระหนัก มีแผนการสื่อสาร และมีการควบคุมเอกสารสารสนเทศ (การอนุมัติ เวอร์ชัน การเข้าถึง) อย่างเหมาะสมหรือไม่",
+    ev:["Competency Matrix / ข้อกำหนดความสามารถของตำแหน่งงานสำคัญ","ประวัติการฝึกอบรมและใบรับรองของบุคลากรที่เกี่ยวข้อง","แผนการสื่อสาร ISMS (Communication Plan)","ระเบียบปฏิบัติการควบคุมเอกสาร และทะเบียนเอกสาร (Master List) พร้อมประวัติการแก้ไข"] },
+  { id:"C9", theme:"clause", ref:"Clause 9.1–9.3", title:"การติดตามวัดผล การตรวจประเมินภายใน และการทบทวนของฝ่ายบริหาร",
+    q:"องค์กรกำหนดสิ่งที่ต้องติดตามวัดผลและวิเคราะห์ผล มีแผนงานตรวจประเมินภายในที่ผู้ตรวจเป็นอิสระ และจัดการทบทวนของฝ่ายบริหารครบปัจจัยนำเข้าตาม 9.3.2 (รวมถึงการเปลี่ยนแปลงความต้องการของผู้มีส่วนได้ส่วนเสีย) หรือไม่",
+    ev:["รายงานผลการติดตามวัดผล KPI / ประสิทธิผลของการควบคุม","แผนงานตรวจประเมินภายใน (Audit Programme) และรายงานผลการตรวจรอบล่าสุด","หลักฐานความเป็นอิสระและความสามารถของผู้ตรวจประเมินภายใน","รายงานการประชุม Management Review พร้อมปัจจัยนำเข้าและมติ/ผลลัพธ์"] },
+  { id:"C10", theme:"clause", ref:"Clause 10.1–10.2", title:"การปรับปรุงอย่างต่อเนื่องและการแก้ไขข้อบกพร่อง",
+    q:"เมื่อพบข้อบกพร่อง องค์กรดำเนินการแก้ไขเบื้องต้น วิเคราะห์สาเหตุที่แท้จริง ดำเนินการแก้ไขเพื่อป้องกันการเกิดซ้ำ และทบทวนประสิทธิผลของการแก้ไข พร้อมเก็บหลักฐานหรือไม่",
+    ev:["ทะเบียนติดตามข้อบกพร่อง (NC / CAR Log) และสถานะการปิด","รายงานการวิเคราะห์สาเหตุ (Root Cause Analysis เช่น 5 Whys, Fishbone)","หลักฐานการทวนสอบประสิทธิผลของการแก้ไข","บันทึกโครงการ/ข้อเสนอปรับปรุงอย่างต่อเนื่อง"] },
+
+  { id:"A1", theme:"org", ref:"A.5.9–5.13", title:"การบริหารทรัพย์สินสารสนเทศและการจัดชั้นความลับ",
+    q:"มีทะเบียนทรัพย์สินสารสนเทศที่ระบุเจ้าของและเป็นปัจจุบัน มีกฎการใช้งานที่ยอมรับได้ มีการจัดชั้นความลับและติดป้ายกำกับ และมีการเรียกคืนทรัพย์สินเมื่อพ้นสภาพหรือไม่",
+    ev:["ทะเบียนทรัพย์สินสารสนเทศ (Asset Inventory) พร้อมเจ้าของทรัพย์สิน","นโยบายการใช้งานที่ยอมรับได้ (Acceptable Use Policy)","นโยบาย/แนวทางการจัดชั้นความลับ และตัวอย่างเอกสารที่ติดป้ายกำกับ","หลักฐานการคืนทรัพย์สินของพนักงานที่พ้นสภาพ (สุ่มตัวอย่าง)"] },
+  { id:"A2", theme:"org", ref:"A.5.15–5.18", title:"การควบคุมการเข้าถึงและการบริหารสิทธิ์",
+    q:"มีนโยบายควบคุมการเข้าถึงตามหลัก Need-to-know / Least privilege การขอและอนุมัติสิทธิ์เป็นไปตามกระบวนการ มีการทบทวนสิทธิ์ตามรอบ และเพิกถอนสิทธิ์ทันทีเมื่อพ้นสภาพหรือย้ายงานหรือไม่",
+    ev:["นโยบายควบคุมการเข้าถึง (Access Control Policy)","แบบคำขอสิทธิ์ที่ได้รับอนุมัติ (สุ่มตัวอย่างผู้ใช้ใหม่)","รายงานผลการทบทวนสิทธิ์ผู้ใช้งาน (User Access Review) รอบล่าสุด","รายชื่อผู้พ้นสภาพจาก HR เทียบกับ Log การปิดบัญชี/เพิกถอนสิทธิ์"] },
+  { id:"A3", theme:"org", ref:"A.5.19–5.23", title:"ความมั่นคงปลอดภัยกับผู้ให้บริการภายนอกและ Cloud",
+    q:"มีการประเมินความเสี่ยงผู้ให้บริการ ระบุข้อกำหนดความมั่นคงปลอดภัยในสัญญา ติดตามและทบทวนการให้บริการ และมีกระบวนการบริหารการใช้บริการ Cloud ตั้งแต่จัดหาจนยุติการใช้งานหรือไม่",
+    ev:["ทะเบียนผู้ให้บริการภายนอกพร้อมระดับความเสี่ยง","สัญญา/SLA/NDA ที่มีข้อกำหนดด้านความมั่นคงปลอดภัย","รายงานการติดตามผู้ให้บริการ (เช่น SOC 2 Report, ผลประเมินประจำปี)","นโยบายการใช้บริการ Cloud (A.5.23) และ Exit Strategy"] },
+  { id:"A4", theme:"org", ref:"A.5.24–5.30", title:"การบริหารเหตุการณ์ความมั่นคงปลอดภัยและความต่อเนื่องทางธุรกิจ",
+    q:"มีขั้นตอนรับมือเหตุการณ์ความมั่นคงปลอดภัยที่ชัดเจน มีการเรียนรู้จากเหตุการณ์ เก็บรวบรวมหลักฐานอย่างถูกต้อง และมีแผนความพร้อมด้าน ICT สำหรับความต่อเนื่องทางธุรกิจที่ผ่านการทดสอบหรือไม่",
+    ev:["ระเบียบปฏิบัติการรับมือเหตุการณ์ (Incident Response Procedure) และผังการยกระดับ","ทะเบียนเหตุการณ์และตัวอย่าง Ticket พร้อมบันทึก Lessons Learned","แผน BCP/DRP ด้าน ICT และ BIA ที่กำหนด RTO/RPO","รายงานผลการทดสอบ DR / ซ้อมแผนรอบล่าสุด"] },
+
+  { id:"P1", theme:"people", ref:"A.6.1, 6.2, 6.4–6.6", title:"ความมั่นคงปลอดภัยตลอดวงจรการจ้างงาน",
+    q:"มีการตรวจสอบประวัติก่อนจ้างตามระดับความเสี่ยงของตำแหน่ง ระบุหน้าที่ด้านความมั่นคงปลอดภัยในสัญญาจ้าง มีกระบวนการทางวินัย และกำหนดหน้าที่ที่ยังคงมีผลหลังพ้นสภาพ รวมถึงข้อตกลงรักษาความลับหรือไม่",
+    ev:["ระเบียบการตรวจสอบประวัติ (Screening) และหลักฐานตามตัวอย่างพนักงานใหม่","สัญญาจ้าง/ข้อตกลงที่ระบุหน้าที่ด้านความมั่นคงปลอดภัย","ข้อตกลงรักษาความลับ (NDA) ที่ลงนามแล้ว","ระเบียบกระบวนการทางวินัย และแบบ Checklist การพ้นสภาพ"] },
+  { id:"P2", theme:"people", ref:"A.6.3, 6.7, 6.8", title:"การสร้างความตระหนัก การทำงานระยะไกล และการรายงานเหตุ",
+    q:"พนักงานได้รับการอบรมสร้างความตระหนักด้านความมั่นคงปลอดภัยสม่ำเสมอ มีมาตรการสำหรับการทำงานระยะไกล และมีช่องทางที่พนักงานใช้รายงานเหตุผิดปกติได้จริงหรือไม่",
+    ev:["แผนและรายชื่อผู้เข้าอบรม Security Awareness พร้อมผลทดสอบ","ผลการทดสอบ Phishing Simulation (ถ้ามี)","นโยบายการทำงานระยะไกล (Remote Working / VPN / BYOD)","ช่องทางและสถิติการรายงานเหตุผิดปกติจากพนักงาน"] },
+
+  { id:"F1", theme:"physical", ref:"A.7.1–7.4, 7.8–7.14", title:"ความมั่นคงปลอดภัยทางกายภาพของพื้นที่และอุปกรณ์",
+    q:"มีการกำหนดขอบเขตพื้นที่ควบคุม ควบคุมการเข้าออก Data Center/ห้องเครื่อง เฝ้าระวังทางกายภาพ ดูแลบำรุงรักษาอุปกรณ์ และทำลายข้อมูลก่อนจำหน่ายอุปกรณ์อย่างปลอดภัยหรือไม่",
+    ev:["ผังพื้นที่และการกำหนดระดับพื้นที่ควบคุม (Security Zones)","Log การเข้าออกห้อง Data Center และรายชื่อผู้มีสิทธิ์เข้า","หลักฐานการเฝ้าระวัง (CCTV retention, ระบบแจ้งเตือน)","บันทึกการบำรุงรักษาอุปกรณ์ (UPS, ระบบดับเพลิง, แอร์)","หลักฐานการทำลายข้อมูล/สื่อบันทึกก่อนจำหน่าย (Certificate of Destruction)"] },
+
+  { id:"T1", theme:"tech", ref:"A.8.2, 8.3, 8.5", title:"สิทธิ์ผู้ใช้ระดับสูงและการพิสูจน์ตัวตน",
+    q:"บัญชีสิทธิ์ระดับสูง (Privileged Accounts) ถูกจำกัด อนุมัติ และติดตามการใช้งาน มีการใช้การพิสูจน์ตัวตนที่มั่นคง (เช่น MFA) กับระบบสำคัญ และจำกัดการเข้าถึงข้อมูลตามสิทธิ์หรือไม่",
+    ev:["รายชื่อบัญชี Privileged / Admin ทั้งหมดพร้อมผู้อนุมัติ","Log การใช้งานบัญชีสิทธิ์สูง และหลักฐานการทบทวน Log (PAM ถ้ามี)","การตั้งค่า Password Policy / MFA ของระบบสำคัญ (Screenshot การตั้งค่า)","ผลการทบทวนสิทธิ์บัญชี Service/Shared Accounts"] },
+  { id:"T2", theme:"tech", ref:"A.8.7–8.9", title:"การป้องกันมัลแวร์ การจัดการช่องโหว่ และการจัดการค่าคอนฟิก",
+    q:"มีการป้องกันมัลแวร์ครอบคลุมเครื่องที่อยู่ในขอบเขต สแกนช่องโหว่ตามรอบและแก้ไขภายในกรอบเวลาที่กำหนดตามระดับความรุนแรง และมี Baseline Configuration ที่ควบคุมการเปลี่ยนแปลงหรือไม่",
+    ev:["รายงานสถานะ Antivirus/EDR (ความครอบคลุมและเวอร์ชัน Signature)","รายงานผล Vulnerability Scan รอบล่าสุดและแผน/สถานะการแก้ไข","รายงานผล Penetration Test (ถ้ามี) และหลักฐานการปิดช่องโหว่","Secure Configuration Baseline / Hardening Standard และผลตรวจเทียบ"] },
+  { id:"T3", theme:"tech", ref:"A.8.13, 8.15, 8.16", title:"การสำรองข้อมูล การบันทึก Log และการเฝ้าติดตาม",
+    q:"มีการสำรองข้อมูลตามนโยบายและทดสอบการกู้คืนจริง มีการบันทึก Log เหตุการณ์สำคัญที่ป้องกันการแก้ไข และมีการเฝ้าติดตามพฤติกรรมผิดปกติของเครือข่าย ระบบ และแอปพลิเคชันหรือไม่",
+    ev:["นโยบายการสำรองข้อมูลและรายงานผลการ Backup ย้อนหลัง","บันทึกผลการทดสอบกู้คืนข้อมูล (Restore Test)","นโยบายการเก็บ Log และระยะเวลาการจัดเก็บ (Log Retention)","ตัวอย่าง Alert / รายงานจาก SIEM หรือ SOC และหลักฐานการติดตามผล"] },
+];
+
+const STATUSES = [
+  { key:"conform", label:"สอดคล้อง", en:"Conformity",  on:"bg-emerald-600 text-white border-emerald-600", dot:"bg-emerald-500", text:"text-emerald-700" },
+  { key:"minor",   label:"Minor NC",  en:"Minor NC",   on:"bg-amber-500 text-white border-amber-500",   dot:"bg-amber-500",  text:"text-amber-700" },
+  { key:"major",   label:"Major NC",  en:"Major NC",   on:"bg-rose-600 text-white border-rose-600",     dot:"bg-rose-500",   text:"text-rose-700" },
+  { key:"obs",     label:"ข้อสังเกต", en:"Observation", on:"bg-sky-600 text-white border-sky-600",       dot:"bg-sky-500",    text:"text-sky-700" },
+  { key:"na",      label:"N/A",       en:"Not Applicable", on:"bg-slate-500 text-white border-slate-500", dot:"bg-slate-400", text:"text-slate-600" },
+];
+const STATUS_TH = { conform:"สอดคล้อง (Conformity)", minor:"พบข้อบกพร่องเล็กน้อย (Minor NC)", major:"พบข้อบกพร่องร้ายแรง (Major NC)", obs:"ข้อสังเกต (Observation)", na:"ไม่เกี่ยวข้อง (N/A)" };
+
+/* =========================================================
+   STORAGE (safe)
+   ========================================================= */
+const KEY = "iso27001-hub-v1";
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { return {}; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+const state = Object.assign({ status:{}, notes:{}, meta:{} }, load());
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.style.opacity = "1";
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.style.opacity = "0", 1800);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch(e) {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch(_) {} ta.remove();
+  }
+  toast("คัดลอกแล้ว");
+}
+function thDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso + "T00:00:00"); if (isNaN(d)) return iso;
+  return d.toLocaleDateString("th-TH", { year:"numeric", month:"long", day:"numeric" });
+}
+
+/* =========================================================
+   TABS
+   ========================================================= */
+function showTab(name) {
+  $$(".tab-btn").forEach(b => {
+    const on = b.dataset.tab === name;
+    b.classList.toggle("border-gold-500", on); b.classList.toggle("text-navy-900", on);
+    b.classList.toggle("border-transparent", !on); b.classList.toggle("text-slate-500", !on);
+    b.setAttribute("aria-selected", on);
+  });
+  $$(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "panel-" + name));
+}
+$$(".tab-btn").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+showTab("checklist");
+
+/* =========================================================
+   TAB 1 — CHECKLIST
+   ========================================================= */
+let filter = "all";
+function renderFilters() {
+  const opts = [["all","ทั้งหมด"], ...Object.entries(THEMES).map(([k,v]) => [k, v.label])];
+  $("#filters").innerHTML = opts.map(([k,l]) =>
+    `<button data-f="${k}" class="text-xs px-3 py-1.5 rounded-full border ${filter===k ? "bg-navy-800 text-white border-navy-800" : "bg-white border-slate-300 text-slate-600 hover:border-navy-400"}">${l}</button>`
+  ).join("");
+  $$("#filters button").forEach(b => b.onclick = () => { filter = b.dataset.f; renderFilters(); renderChecklist(); });
+}
+
+function pillsHTML(item) {
+  const cur = state.status[item.id];
+  return STATUSES.map(s => `<button data-id="${item.id}" data-s="${s.key}" title="${STATUS_TH[s.key]}"
+    class="pill text-xs sm:text-[13px] px-2.5 py-1.5 rounded-md border font-medium transition ${cur===s.key ? s.on : "bg-white border-slate-300 text-slate-600 hover:border-navy-400"}">${s.label}</button>`).join("");
+}
+
+function renderChecklist() {
+  const list = ITEMS.filter(i => filter==="all" || i.theme===filter);
+  let lastTheme = null;
+  $("#checklist").innerHTML = list.map((it) => {
+    const idx = ITEMS.indexOf(it) + 1;
+    const th = THEMES[it.theme];
+    const header = (it.theme !== lastTheme) ? `<h4 class="text-sm font-semibold text-navy-700 pt-2 ${lastTheme ? "mt-2" : ""}">${th.full}</h4>` : "";
+    lastTheme = it.theme;
+    const cur = state.status[it.id];
+    const accent = cur ? STATUSES.find(s=>s.key===cur).dot : "bg-slate-200";
+    return `${header}
+    <article class="relative bg-white rounded-xl border border-slate-200 p-4 sm:p-5 overflow-hidden" id="card-${it.id}">
+      <span class="accent absolute left-0 top-0 bottom-0 w-1 ${accent}"></span>
+      <div class="flex flex-wrap items-center gap-2 mb-2">
+        <span class="text-xs font-bold text-slate-400">#${String(idx).padStart(2,"0")}</span>
+        <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${th.cls}">${th.label}</span>
+        <span class="mono text-xs font-semibold text-navy-700 bg-navy-50 border border-navy-100 px-2 py-0.5 rounded">${esc(it.ref)}</span>
+      </div>
+      <h5 class="font-semibold text-navy-900 leading-snug">${esc(it.title)}</h5>
+      <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${esc(it.q)}</p>
+      <div class="mt-3 rounded-lg border border-gold-200 bg-gold-50/70 p-3">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <p class="text-xs font-bold text-gold-700 tracking-wide">ตัวอย่างหลักฐานที่ต้องขอตรวจ (Required Evidence)</p>
+          <button class="copy-ev text-[11px] text-gold-700 hover:text-navy-800 underline underline-offset-2 shrink-0" data-id="${it.id}">คัดลอก</button>
+        </div>
+        <ul class="text-[13px] text-slate-700 space-y-1">
+          ${it.ev.map(e => `<li class="flex gap-2"><span class="text-gold-500 mt-0.5">▪</span><span>${esc(e)}</span></li>`).join("")}
+        </ul>
+      </div>
+      <div class="mt-3 flex flex-wrap gap-1.5 pills" data-id="${it.id}">${pillsHTML(it)}</div>
+      <textarea class="note mt-3 w-full text-sm rounded-md border border-slate-200 bg-slate-50 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-300 focus:bg-white" rows="2" data-id="${it.id}" placeholder="บันทึกสิ่งที่ตรวจพบ / เอกสารที่ตรวจ (แสดงในรายงาน)">${esc(state.notes[it.id] || "")}</textarea>
+    </article>`;
+  }).join("");
+
+  $$("#checklist .pill").forEach(b => b.onclick = () => {
+    const id = b.dataset.id, s = b.dataset.s;
+    state.status[id] = state.status[id] === s ? undefined : s;
+    if (!state.status[id]) delete state.status[id];
+    save();
+    renderChecklistKeepScroll();
+    renderSummary();
+  });
+  $$("#checklist .note").forEach(t => t.oninput = () => { state.notes[t.dataset.id] = t.value; save(); });
+  $$("#checklist .copy-ev").forEach(b => b.onclick = () => {
+    const it = ITEMS.find(x => x.id === b.dataset.id);
+    copyText(`[${it.ref}] ${it.title}\n` + it.ev.map((e,i)=>`${i+1}. ${e}`).join("\n"));
+  });
+}
+function renderChecklistKeepScroll() { const y = window.scrollY; renderChecklist(); window.scrollTo(0, y); }
+
+function computeSummary() {
+  const c = { conform:0, minor:0, major:0, obs:0, na:0 };
+  ITEMS.forEach(i => { const s = state.status[i.id]; if (s) c[s]++; });
+  const answered = Object.values(c).reduce((a,b)=>a+b,0);
+  const denom = answered - c.na;
+  const pct = denom > 0 ? Math.round((c.conform + c.obs) / denom * 100) : null;
+  return { c, answered, pct };
+}
+
+function renderSummary() {
+  const { c, answered, pct } = computeSummary();
+  $("#progress-text").textContent = `${answered}/${ITEMS.length} ข้อ`;
+  $("#progress-bar").style.width = (answered/ITEMS.length*100) + "%";
+  $("#readiness").textContent = pct === null ? "–" : pct + "%";
+  $("#ring").style.strokeDashoffset = pct === null ? 263.9 : 263.9 * (1 - pct/100);
+  let lbl = "เลือกผลการตรวจในแต่ละข้อเพื่อคำนวณ";
+  if (pct !== null) {
+    if (c.major > 0) lbl = "พบ Major NC — ควรแก้ไขก่อนรับการตรวจจาก CB";
+    else if (pct >= 90) lbl = "ระดับความพร้อมสูง";
+    else if (pct >= 70) lbl = "พร้อมระดับปานกลาง ควรปิด Minor NC";
+    else lbl = "ต้องปรับปรุงหลายประเด็นก่อนรับการตรวจ";
+  }
+  $("#readiness-label").textContent = lbl;
+  $("#counts").innerHTML = STATUSES.map(s => `
+    <div class="rounded-lg bg-navy-950/60 border border-navy-700 px-3 py-2 ${s.key==="na" ? "col-span-2" : ""}">
+      <div class="flex items-center gap-1.5 text-[11px] text-navy-200"><span class="w-2 h-2 rounded-full ${s.dot}"></span>${s.en}</div>
+      <div class="text-xl font-bold mt-0.5">${c[s.key]}</div>
+    </div>`).join("");
+  $("#complete-note").classList.toggle("hidden", answered !== ITEMS.length);
+}
+
+/* meta inputs */
+[["m-org","org"],["m-scope","scope"],["m-auditor","auditor"],["m-date","date"]].forEach(([id,k]) => {
+  const el = $("#"+id); el.value = state.meta[k] || "";
+  el.oninput = () => { state.meta[k] = el.value; save(); };
+});
+
+$("#copy-all-ev").onclick = () => {
+  const txt = "รายการเอกสาร/หลักฐานที่ขอตรวจ — ISO/IEC 27001:2022 Internal Audit\n\n" +
+    ITEMS.map((it,i) => `${i+1}. [${it.ref}] ${it.title}\n` + it.ev.map((e,j)=>`   ${i+1}.${j+1} ${e}`).join("\n")).join("\n\n");
+  copyText(txt);
+};
+
+let resetArmed = false;
+$("#reset-btn").onclick = () => {
+  const b = $("#reset-btn");
+  if (!resetArmed) {
+    resetArmed = true; b.textContent = "กดอีกครั้งเพื่อยืนยันการล้างข้อมูล"; b.classList.add("text-rose-300");
+    setTimeout(() => { resetArmed = false; b.textContent = "ล้างผลการประเมินทั้งหมด"; b.classList.remove("text-rose-300"); }, 3500);
+    return;
+  }
+  resetArmed = false; b.textContent = "ล้างผลการประเมินทั้งหมด"; b.classList.remove("text-rose-300");
+  state.status = {}; state.notes = {}; save(); renderChecklist(); renderSummary(); toast("ล้างข้อมูลแล้ว");
+};
+
+/* print report */
+function buildReport() {
+  const { c, answered, pct } = computeSummary();
+  const m = state.meta;
+  const rows = ITEMS.map((it,i) => {
+    const s = state.status[it.id];
+    return `<tr><td style="text-align:center">${i+1}</td><td>${esc(it.ref)}</td><td>${esc(it.title)}</td>
+      <td><b>${s ? STATUS_TH[s] : "ยังไม่ประเมิน"}</b></td><td>${esc(state.notes[it.id] || "-").replace(/\n/g,"<br>")}</td></tr>`;
+  }).join("");
+  const findings = ITEMS.filter(it => ["major","minor","obs"].includes(state.status[it.id]))
+    .sort((a,b) => ["major","minor","obs"].indexOf(state.status[a.id]) - ["major","minor","obs"].indexOf(state.status[b.id]));
+  const findRows = findings.length ? findings.map((it,i) => `<tr><td style="text-align:center">${i+1}</td><td>${STATUS_TH[state.status[it.id]]}</td><td>${esc(it.ref)}</td><td>${esc(state.notes[it.id] || it.title)}</td></tr>`).join("")
+    : `<tr><td colspan="4" style="text-align:center">ไม่พบข้อบกพร่องหรือข้อสังเกต</td></tr>`;
+  $("#print-root").innerHTML = `
+    <h1>รายงานผลการตรวจประเมินภายใน<br>ระบบบริหารความมั่นคงปลอดภัยสารสนเทศ (ISMS) ตามมาตรฐาน ISO/IEC 27001:2022</h1>
+    <div class="sub">Internal Audit Report</div>
+    <table>
+      <tr><th style="width:28%">หน่วยรับตรวจ / องค์กร</th><td>${esc(m.org || "-")}</td></tr>
+      <tr><th>ขอบเขตการตรวจประเมิน</th><td>${esc(m.scope || "-")}</td></tr>
+      <tr><th>เกณฑ์การตรวจประเมิน</th><td>ISO/IEC 27001:2022 Clause 4–10 และ Annex A (Organizational, People, Physical, Technological)</td></tr>
+      <tr><th>หัวหน้าผู้ตรวจ / คณะผู้ตรวจ</th><td>${esc(m.auditor || "-")}</td></tr>
+      <tr><th>วันที่ตรวจประเมิน</th><td>${esc(thDate(m.date) || "-")}</td></tr>
+    </table>
+    <h2>1. สรุปผลการตรวจประเมิน</h2>
+    <table>
+      <tr><th>ประเมินแล้ว</th><th>สอดคล้อง</th><th>Major NC</th><th>Minor NC</th><th>ข้อสังเกต</th><th>N/A</th><th>ระดับความพร้อม</th></tr>
+      <tr style="text-align:center"><td>${answered}/${ITEMS.length}</td><td>${c.conform}</td><td>${c.major}</td><td>${c.minor}</td><td>${c.obs}</td><td>${c.na}</td><td><b>${pct===null?"-":pct+"%"}</b></td></tr>
+    </table>
+    <p style="font-size:9pt;margin-top:4px">ระดับความพร้อม = (สอดคล้อง + ข้อสังเกต) ÷ (ข้อที่ประเมินแล้ว − N/A) × 100</p>
+    <h2>2. ข้อตรวจพบที่ต้องดำเนินการ</h2>
+    <table><tr><th style="width:6%">ลำดับ</th><th style="width:24%">ประเภท</th><th style="width:20%">ข้อกำหนด</th><th>รายละเอียด</th></tr>${findRows}</table>
+    <h2>3. ผลการตรวจประเมินรายข้อ</h2>
+    <table><tr><th style="width:6%">ข้อ</th><th style="width:17%">ข้อกำหนด</th><th style="width:27%">หัวข้อการตรวจ</th><th style="width:20%">ผลการตรวจ</th><th>บันทึก / หลักฐานที่ตรวจ</th></tr>${rows}</table>
+    <div class="sig">
+      <div>ลงชื่อ ...................................................<br>( ................................................ )<br>ผู้ตรวจประเมิน<br>วันที่ ........./........./.........</div>
+      <div>ลงชื่อ ...................................................<br>( ................................................ )<br>ผู้สอบทาน (Reviewer)<br>วันที่ ........./........./.........</div>
+      <div>ลงชื่อ ...................................................<br>( ................................................ )<br>ผู้แทนหน่วยรับตรวจ<br>วันที่ ........./........./.........</div>
+    </div>
+    <div class="foot">จัดทำโดย ISO 27001:2022 Internal Audit & QA Hub — พิมพ์เมื่อ ${new Date().toLocaleString("th-TH")}</div>`;
+}
+$("#print-btn").onclick = () => { buildReport(); try { window.print(); } catch(e) { toast("เบราว์เซอร์นี้ไม่อนุญาตให้พิมพ์ — กด Ctrl+P / ⌘+P"); } };
+window.addEventListener("beforeprint", buildReport);
+
+/* =========================================================
+   TAB 2 — CAR WRITER
+   ========================================================= */
+const REFS = {
+  "Clause 4.1":"การทำความเข้าใจองค์กรและบริบท", "Clause 4.2":"ความต้องการของผู้มีส่วนได้ส่วนเสีย", "Clause 4.3":"การกำหนดขอบเขตของ ISMS", "Clause 4.4":"ระบบบริหารความมั่นคงปลอดภัยสารสนเทศ",
+  "Clause 5.1":"ภาวะผู้นำและความมุ่งมั่น", "Clause 5.2":"นโยบาย", "Clause 5.3":"บทบาท ความรับผิดชอบ และอำนาจหน้าที่",
+  "Clause 6.1.2":"การประเมินความเสี่ยงด้านความมั่นคงปลอดภัยสารสนเทศ", "Clause 6.1.3":"การจัดการความเสี่ยงด้านความมั่นคงปลอดภัยสารสนเทศ", "Clause 6.2":"วัตถุประสงค์ด้านความมั่นคงปลอดภัยสารสนเทศและการวางแผน", "Clause 6.3":"การวางแผนการเปลี่ยนแปลง",
+  "Clause 7.2":"ความสามารถ", "Clause 7.3":"ความตระหนัก", "Clause 7.4":"การสื่อสาร", "Clause 7.5":"เอกสารสารสนเทศ",
+  "Clause 8.1":"การวางแผนและการควบคุมการปฏิบัติงาน", "Clause 8.2":"การประเมินความเสี่ยง", "Clause 8.3":"การจัดการความเสี่ยง",
+  "Clause 9.1":"การติดตาม การวัด การวิเคราะห์ และการประเมินผล", "Clause 9.2":"การตรวจประเมินภายใน", "Clause 9.3":"การทบทวนของฝ่ายบริหาร",
+  "Clause 10.1":"การปรับปรุงอย่างต่อเนื่อง", "Clause 10.2":"ความไม่สอดคล้องและการปฏิบัติการแก้ไข",
+  "A.5.1":"นโยบายความมั่นคงปลอดภัยสารสนเทศ", "A.5.7":"ข้อมูลข่าวกรองภัยคุกคาม", "A.5.9":"บัญชีรายการสารสนเทศและทรัพย์สินที่เกี่ยวข้อง", "A.5.10":"การใช้สารสนเทศและทรัพย์สินที่ยอมรับได้", "A.5.11":"การคืนทรัพย์สิน", "A.5.12":"การจัดชั้นความลับของสารสนเทศ", "A.5.13":"การติดป้ายกำกับสารสนเทศ",
+  "A.5.15":"การควบคุมการเข้าถึง", "A.5.16":"การบริหารจัดการตัวตน", "A.5.17":"ข้อมูลการพิสูจน์ตัวตน", "A.5.18":"สิทธิ์การเข้าถึง",
+  "A.5.19":"ความมั่นคงปลอดภัยสารสนเทศในความสัมพันธ์กับผู้ให้บริการ", "A.5.20":"การระบุความมั่นคงปลอดภัยในข้อตกลงกับผู้ให้บริการ", "A.5.22":"การติดตาม ทบทวน และบริหารการเปลี่ยนแปลงบริการของผู้ให้บริการ", "A.5.23":"ความมั่นคงปลอดภัยสารสนเทศสำหรับการใช้บริการคลาวด์",
+  "A.5.24":"การวางแผนและการเตรียมการบริหารเหตุการณ์", "A.5.25":"การประเมินและตัดสินใจต่อเหตุการณ์", "A.5.26":"การตอบสนองต่อเหตุการณ์", "A.5.27":"การเรียนรู้จากเหตุการณ์", "A.5.28":"การรวบรวมหลักฐาน", "A.5.29":"ความมั่นคงปลอดภัยสารสนเทศระหว่างภาวะหยุดชะงัก", "A.5.30":"ความพร้อมด้าน ICT สำหรับความต่อเนื่องทางธุรกิจ",
+  "A.6.1":"การคัดกรองบุคลากร", "A.6.2":"ข้อตกลงและเงื่อนไขการจ้างงาน", "A.6.3":"การสร้างความตระหนัก การให้ความรู้ และการฝึกอบรม", "A.6.4":"กระบวนการทางวินัย", "A.6.5":"หน้าที่หลังการพ้นสภาพหรือเปลี่ยนการจ้างงาน", "A.6.6":"ข้อตกลงการรักษาความลับ", "A.6.7":"การปฏิบัติงานจากระยะไกล", "A.6.8":"การรายงานเหตุการณ์ความมั่นคงปลอดภัยสารสนเทศ",
+  "A.7.1":"ขอบเขตความมั่นคงปลอดภัยทางกายภาพ", "A.7.2":"การควบคุมการเข้าออกทางกายภาพ", "A.7.4":"การเฝ้าติดตามความมั่นคงปลอดภัยทางกายภาพ", "A.7.13":"การบำรุงรักษาอุปกรณ์", "A.7.14":"การทำลายหรือนำอุปกรณ์กลับมาใช้ใหม่อย่างปลอดภัย",
+  "A.8.2":"สิทธิ์การเข้าถึงระดับสูง", "A.8.3":"การจำกัดการเข้าถึงสารสนเทศ", "A.8.5":"การพิสูจน์ตัวตนที่มั่นคงปลอดภัย", "A.8.7":"การป้องกันมัลแวร์", "A.8.8":"การจัดการช่องโหว่ทางเทคนิค", "A.8.9":"การจัดการค่าคอนฟิก",
+  "A.8.13":"การสำรองสารสนเทศ", "A.8.15":"การบันทึกล็อก", "A.8.16":"กิจกรรมการเฝ้าติดตาม", "A.8.32":"การบริหารการเปลี่ยนแปลง",
+};
+$("#ref-list").innerHTML = Object.entries(REFS).map(([k,v]) => `<option value="${k}">${v}</option>`).join("");
+
+function normRef(r) {
+  r = (r || "").trim();
+  if (!r) return "";
+  let m = r.match(/^(?:clause|ข้อ)?\s*(\d{1,2}(?:\.\d+){0,2})$/i);
+  if (m && !/^[5-8]\.\d+$/.test(m[1]) ) return "Clause " + m[1];
+  m = r.match(/^(?:annex\s*)?a\.?\s*(\d\.\d+)$/i);
+  if (m) return "A." + m[1];
+  m = r.match(/^clause\s*(\d{1,2}(?:\.\d+){0,2})$/i);
+  if (m) return "Clause " + m[1];
+  return r;
+}
+function refName(r) {
+  const n = normRef(r);
+  if (REFS[n]) return REFS[n];
+  const base = n.replace(/^(Clause \d+\.\d+)\.\d+$/, "$1");
+  return REFS[base] || "";
+}
+$("#c-ref").addEventListener("input", e => {
+  const n = refName(e.target.value);
+  $("#c-ref-hint").textContent = n ? "→ " + n : "";
+});
+
+const CAR_META = {
+  major: { label:"ข้อบกพร่องร้ายแรง (Major Nonconformity)", days:30, color:"rose",
+    grade:"จัดเป็นข้อบกพร่องร้ายแรง (Major) เนื่องจากเป็นการไม่ปฏิบัติตามข้อกำหนดทั้งหมดหรือเกิดขึ้นในลักษณะเชิงระบบ ซึ่งทำให้เกิดข้อสงสัยอย่างมีนัยสำคัญต่อความสามารถของระบบบริหารความมั่นคงปลอดภัยสารสนเทศในการบรรลุผลลัพธ์ที่ตั้งใจไว้" },
+  minor: { label:"ข้อบกพร่องเล็กน้อย (Minor Nonconformity)", days:60, color:"amber",
+    grade:"จัดเป็นข้อบกพร่องเล็กน้อย (Minor) เนื่องจากเป็นการไม่ปฏิบัติตามข้อกำหนดเพียงบางส่วนหรือเป็นกรณีเฉพาะ ซึ่งไม่ส่งผลกระทบต่อความสามารถของระบบบริหารความมั่นคงปลอดภัยสารสนเทศโดยรวมในการบรรลุผลลัพธ์ที่ตั้งใจไว้" },
+  obs:   { label:"ข้อสังเกต (Observation)", days:null, color:"sky",
+    grade:"จัดเป็นข้อสังเกต เนื่องจากยังไม่พบการไม่ปฏิบัติตามข้อกำหนด แต่มีแนวโน้มที่อาจนำไปสู่ข้อบกพร่องในอนาคตหากไม่ได้รับการปรับปรุง หรือเป็นโอกาสในการเพิ่มประสิทธิผลของการควบคุม" },
+};
+
+function clean(s) { return (s || "").trim().replace(/\s+/g," ").replace(/^พบว่า\s*/,"").replace(/[\s.。]+$/,""); }
+
+let carPlain = "";
+function genCAR() {
+  const type = $('input[name="ctype"]:checked').value;
+  const ref = normRef($("#c-ref").value);
+  const ev = clean($("#c-ev").value);
+  const err = $("#car-err");
+  if (!ref || !ev) { err.textContent = "กรุณากรอก “ข้อกำหนดที่อ้างอิง” และ “สิ่งที่ตรวจพบจริง”"; err.classList.remove("hidden"); return; }
+  err.classList.add("hidden");
+  const meta = CAR_META[type];
+  const rn = refName(ref);
+  const refFull = `ISO/IEC 27001:2022 ${ref}${rn ? ` (${rn})` : ""}`;
+  const area = clean($("#c-area").value);
+  const req = clean($("#c-req").value);
+  const cause = clean($("#c-cause").value);
+  const date = thDate($("#c-date").value);
+  const days = parseInt($("#c-days").value, 10) || meta.days;
+
+  const where = [area ? `ณ ${area}` : "", date ? `เมื่อวันที่ ${date}` : ""].filter(Boolean).join(" ");
+  let statement, body, action;
+  if (type === "obs") {
+    statement = `มีโอกาสในการปรับปรุงที่เกี่ยวข้องกับข้อกำหนด ${refFull}`;
+    body = `จากการตรวจประเมิน${where ? where : ""} พบว่า ${ev} แม้ยังไม่ถือเป็นการไม่สอดคล้องกับข้อกำหนด ${ref} ของมาตรฐาน ISO/IEC 27001:2022${req ? ` ซึ่งกำหนดให้${req}` : ""} แต่หากไม่ได้รับการปรับปรุง${cause ? ` อาจส่งผลให้${cause}` : " อาจนำไปสู่ความไม่สอดคล้องกับข้อกำหนดในอนาคต"}`;
+    action = "ขอให้หน่วยรับตรวจพิจารณาดำเนินการปรับปรุงตามความเหมาะสม และผู้ตรวจประเมินจะติดตามความคืบหน้าในการตรวจประเมินครั้งถัดไป";
+  } else {
+    statement = `ไม่เป็นไปตามข้อกำหนด ${refFull}${area ? ` ในส่วนของ${area}` : ""}`;
+    body = `จากการตรวจประเมิน${where ? where : ""} พบว่า ${ev} ซึ่งไม่สอดคล้องกับข้อกำหนด ${ref} ของมาตรฐาน ISO/IEC 27001:2022${req ? ` ที่กำหนดให้${req}` : ""}${cause ? ` ทั้งนี้ สถานการณ์ดังกล่าวอาจส่งผลให้${cause}` : ""}`;
+    action = `หน่วยรับตรวจต้องดำเนินการแก้ไขเบื้องต้น (Correction) วิเคราะห์หาสาเหตุที่แท้จริง (Root Cause Analysis) และกำหนดการปฏิบัติการแก้ไข (Corrective Action) เพื่อป้องกันการเกิดซ้ำตามข้อกำหนด Clause 10.2 พร้อมส่งแผนการแก้ไขให้ผู้ตรวจประเมินภายใน ${days} วัน นับจากวันที่ได้รับรายงานฉบับนี้`;
+  }
+
+  const sections = [
+    ["ประเภทข้อตรวจพบ", meta.label],
+    ["ข้อกำหนดที่อ้างอิง", refFull],
+    ["ข้อความสรุป (Statement)", statement],
+    ["สิ่งที่ตรวจพบ (Objective Evidence)", body],
+    ["เหตุผลการจัดระดับ (Grading Rationale)", meta.grade],
+    ["การดำเนินการที่ต้องการ (Required Action)", action],
+  ];
+  carPlain = sections.map(([h,t]) => `${h}:\n${t}`).join("\n\n");
+  const badge = { rose:"bg-rose-100 text-rose-800 border-rose-300", amber:"bg-amber-100 text-amber-800 border-amber-300", sky:"bg-sky-100 text-sky-800 border-sky-300" }[meta.color];
+  $("#car-out").className = "p-4 sm:p-5 text-[15px] leading-relaxed min-h-64 text-slate-800";
+  $("#car-out").innerHTML = `<span class="inline-block text-xs font-semibold border px-2 py-0.5 rounded mb-3 ${badge}">${esc(meta.label)}</span>` +
+    sections.slice(1).map(([h,t]) => `<div class="mb-3"><p class="text-xs font-bold text-navy-700 tracking-wide">${esc(h)}</p><p class="mt-0.5" style="text-indent:0">${esc(t)}</p></div>`).join("");
+  $("#car-copy").disabled = false;
+}
+$("#car-gen").onclick = genCAR;
+$("#car-copy").onclick = () => carPlain && copyText(carPlain);
+$("#car-sample").onclick = () => {
+  $$('input[name="ctype"]').forEach(r => r.checked = r.value === "minor");
+  $("#c-ref").value = "A.5.18"; $("#c-ref-hint").textContent = "→ " + REFS["A.5.18"];
+  $("#c-area").value = "ระบบสินเชื่อ (Loan Origination System)";
+  $("#c-req").value = "องค์กรต้องจัดให้มี ทบทวน ปรับปรุง และเพิกถอนสิทธิ์การเข้าถึงตามนโยบายควบคุมการเข้าถึง";
+  $("#c-ev").value = "จากการสุ่มตรวจรายชื่อพนักงานที่พ้นสภาพระหว่างเดือนกรกฎาคม–กันยายน 2569 จำนวน 20 ราย เทียบกับรายชื่อผู้ใช้งานในระบบ พบว่ามี 3 รายที่บัญชีผู้ใช้งานยังอยู่ในสถานะใช้งานได้ (Active) เกินกว่า 30 วันหลังวันพ้นสภาพ";
+  $("#c-cause").value = "ผู้ที่ไม่มีสิทธิ์สามารถเข้าถึงข้อมูลลูกค้าและข้อมูลสินเชื่อได้ เนื่องจากยังไม่มีการเชื่อมโยงข้อมูลการพ้นสภาพจากระบบ HR มายังผู้ดูแลระบบโดยอัตโนมัติ";
+  $("#c-date").value = new Date().toISOString().slice(0,10);
+  genCAR();
+};
+$("#car-clear").onclick = () => {
+  ["c-ref","c-area","c-req","c-ev","c-cause","c-date","c-days"].forEach(id => $("#"+id).value = "");
+  $("#c-ref-hint").textContent = ""; carPlain = ""; $("#car-copy").disabled = true;
+  $("#car-out").className = "p-4 sm:p-5 text-[15px] leading-relaxed min-h-64 text-slate-400";
+  $("#car-out").textContent = "กรอกแบบฟอร์มด้านซ้าย แล้วกด “สร้างข้อความรายงาน”";
+};
+
+/* =========================================================
+   TAB 3 — SANITIZER
+   ========================================================= */
+const OCT = "(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)";
+const RULES = [
+  { key:"email",  name:"Email",      tag:"EMAIL", re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g },
+  { key:"secret", name:"Secret",     tag:"SECRET", re: /\b((?:password|passwd|pwd|secret|token|api[_-]?key|apikey|auth)\s*[:=]\s*)("[^"]*"|'[^']*'|\S+)/gi, keepPrefix:true },
+  { key:"nid",    name:"เลขบัตร ปชช.", tag:"NATIONAL-ID", re: /(?<!\d)\d[ -]?\d{4}[ -]?\d{5}[ -]?\d{2}[ -]?\d(?!\d)/g },
+  { key:"mac",    name:"MAC",        tag:"MAC", re: /\b(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}\b/g },
+  { key:"ip",     name:"IPv6",       tag:"IP", re: /(?<![\w:])(?:(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}|(?:[0-9A-Fa-f]{1,4}:){1,7}:|(?:[0-9A-Fa-f]{1,4}:){1,6}:[0-9A-Fa-f]{1,4}|(?:[0-9A-Fa-f]{1,4}:){1,5}(?::[0-9A-Fa-f]{1,4}){1,2}|(?:[0-9A-Fa-f]{1,4}:){1,4}(?::[0-9A-Fa-f]{1,4}){1,3}|(?:[0-9A-Fa-f]{1,4}:){1,3}(?::[0-9A-Fa-f]{1,4}){1,4}|(?:[0-9A-Fa-f]{1,4}:){1,2}(?::[0-9A-Fa-f]{1,4}){1,5}|[0-9A-Fa-f]{1,4}:(?::[0-9A-Fa-f]{1,4}){1,6}|::(?:[0-9A-Fa-f]{1,4}:){0,5}[0-9A-Fa-f]{1,4}|::1)(?![\w:])/g },
+  { key:"ip",     name:"IPv4",       tag:"IP", re: new RegExp(`(?<![\\d.])${OCT}(?:\\.${OCT}){3}(?:/\\d{1,2})?(?![\\d.]*\\d)`, "g") },
+  { key:"phone",  name:"เบอร์โทร",    tag:"PHONE", re: /(?<![\d+])(?:\+66[ -]?|0)(?:[689]\d[ -]?\d{3}[ -]?\d{4}|[2-7][ -]?\d{3}[ -]?\d{4})(?!\d)/g },
+];
+
+function sanitize() {
+  const src = $("#s-in").value;
+  const on = new Set($$(".s-opt:checked").map(c => c.value));
+  const labeled = $("#s-label").checked;
+  const counts = {};
+  let out = src;
+  RULES.forEach(r => {
+    if (!on.has(r.key)) return;
+    const token = labeled ? `[REDACTED-${r.tag}]` : "[REDACTED]";
+    out = out.replace(r.re, (...a) => {
+      counts[r.name] = (counts[r.name] || 0) + 1;
+      return r.keepPrefix ? a[1] + token : token;
+    });
+  });
+  $("#s-out").value = out;
+  const total = Object.values(counts).reduce((x,y)=>x+y,0);
+  $("#s-stats").innerHTML = src.trim() ? (
+    `<span class="px-2 py-1 rounded bg-navy-800 text-white font-semibold">ปกปิดแล้ว ${total} จุด</span>` +
+    Object.entries(counts).map(([k,v]) => `<span class="px-2 py-1 rounded bg-gold-100 text-gold-700 border border-gold-200">${esc(k)}: ${v}</span>`).join("")
+  ) : "";
+  if (!src.trim()) toast("กรุณาวางข้อความก่อน");
+}
+$("#s-run").onclick = sanitize;
+$("#s-copy").onclick = () => { const v = $("#s-out").value; v ? copyText(v) : toast("ยังไม่มีผลลัพธ์"); };
+$("#s-dl").onclick = () => {
+  const v = $("#s-out").value; if (!v) return toast("ยังไม่มีผลลัพธ์");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([v], { type:"text/plain;charset=utf-8" }));
+  a.download = "sanitized-evidence-" + new Date().toISOString().slice(0,10) + ".txt";
+  document.body.appendChild(a); a.click(); a.remove();
+};
+$("#s-clear").onclick = () => { $("#s-in").value = ""; $("#s-out").value = ""; $("#s-stats").innerHTML = ""; };
+$("#s-sample").onclick = () => {
+  $("#s-in").value =
+`2026-12-11 09:14:02 INFO  [auth] Login success user=somchai.k@examplebank.co.th src=10.20.31.45 dst=172.16.5.10:443
+2026-12-11 09:14:09 WARN  [auth] Failed login user=admin src=203.0.113.77 attempts=5
+2026-12-11 09:15:30 INFO  [crm] Customer update cid=1-1029-00456-78-9 phone=081-234-5678 tel_office=02-123-4567
+2026-12-11 09:16:11 DEBUG [api] POST /v1/kyc idcard=3100701234567 mobile=+66 89 765 4321
+2026-12-11 09:17:45 INFO  [net] DHCP lease 192.168.1.120 mac=00:1A:2B:3C:4D:5E ipv6=fe80::1c2b:3cff:fe4d:5e6f
+interface GigabitEthernet0/1
+ ip address 10.10.10.1 255.255.255.0
+ snmp-server community S3cr3tCommunity RO
+db.password=P@ssw0rd2026!
+notify.email=itsecurity@examplebank.co.th`;
+  sanitize();
+};
+
+/* =========================================================
+   CONTACT & BOOKING
+   ========================================================= */
+const lineUrl = CONFIG.lineUrl;
+$("#contact-links").innerHTML = `
+  <a href="${lineUrl}" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#06C755] hover:brightness-110 text-white font-semibold px-4 py-3 rounded-lg">
+    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>
+    LINE: ${esc(CONFIG.lineId)}
+  </a>
+  <a href="mailto:${esc(CONFIG.email)}" class="flex-1 inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-4 py-3 rounded-lg">
+    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+    ${esc(CONFIG.email)}
+  </a>`;
+
+const SVC_MIN = { "Package 1: Pre-Audit Consultation":120, "Package 2: Independent Internal Audit Review & Sign-off":90 };
+const fmt = m => `${String(Math.floor(m/60)).padStart(2,"0")}.${String(m%60).padStart(2,"0")}`;
+function updateSlots() {
+  const v = $("#b-date").value;
+  const dur = SVC_MIN[$("#b-svc").value] || 90;
+  let slots, hint;
+  if (!v) { slots = ["เลือกวันที่ก่อน"]; hint = "จันทร์–ศุกร์ 18.30–21.00 น. | เสาร์–อาทิตย์ 08.30–20.30 น. (ออนไลน์ 100%)"; }
+  else {
+    const day = new Date(v + "T00:00:00").getDay();
+    const weekend = day === 0 || day === 6;
+    const [open, close, step] = weekend ? [510, 1230, 60] : [1110, 1260, 30];
+    slots = [];
+    for (let t = open; t + dur <= close; t += step) slots.push(`${fmt(t)}–${fmt(t+dur)} น.`);
+    hint = (weekend ? "วันหยุด: ให้บริการ 08.30–20.30 น." : "วันทำการ: ให้บริการ 18.30–21.00 น.") + ` · ประชุม ${dur/60} ชม.`;
+  }
+  $("#b-time").innerHTML = slots.map(s => `<option>${s}</option>`).join("");
+  $("#b-time-hint").textContent = hint;
+}
+$("#b-date").addEventListener("change", updateSlots);
+$("#b-svc").addEventListener("change", updateSlots);
+updateSlots();
+
+function bookingText() {
+  return [
+    "เรื่อง: ขอจองคิวบริการ — " + $("#b-svc").value,
+    "ชื่อผู้ติดต่อ: " + ($("#b-name").value || "-"),
+    "องค์กร/ทีม: " + ($("#b-org").value || "-"),
+    "วันที่สะดวก: " + (thDate($("#b-date").value) || "-") + " เวลา " + ($("#b-date").value ? $("#b-time").value : "-"),
+    "ช่องทางประชุม: " + $("#b-plat").value,
+    "รายละเอียด: " + ($("#b-msg").value || "-"),
+    "รับทราบเงื่อนไขขอบเขตงาน (Scope of Work & Disclaimer): " + ($("#b-ack").checked ? "รับทราบแล้ว" : "ยังไม่ได้ยืนยัน"),
+  ].join("\n");
+}
+function needAck() {
+  if ($("#b-ack").checked) return true;
+  toast("กรุณาอ่านและรับทราบเงื่อนไขขอบเขตงานก่อน"); openSow(); return false;
+}
+$("#b-mail").onclick = () => {
+  if (!needAck()) return;
+  const subj = encodeURIComponent("ขอจองคิวบริการ: " + $("#b-svc").value);
+  location.href = `mailto:${CONFIG.email}?subject=${subj}&body=${encodeURIComponent(bookingText())}`;
+  toast("หากโปรแกรมอีเมลไม่เปิด ส่งมาที่ " + CONFIG.email);
+};
+$("#b-copy").onclick = () => { if (needAck()) copyText(bookingText()); };
+
+/* comparison table */
+const Y = '<span class="inline-grid place-items-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-bold">✓</span>';
+const N = '<span class="text-slate-300 text-lg">—</span>';
+const CMP = [
+  ["ราคาเริ่มต้น (บาท)", "3,500 – 5,000", "8,500 – 15,000", true],
+  ["ประชุมออนไลน์", "2 ชม.", "สรุปผล 1.5 ชม."],
+  ["วิเคราะห์ Gap เบื้องต้น", Y, N],
+  ["แนะนำการเตรียมหลักฐาน Clause 4–10 & Annex A", Y, N],
+  ["สอบทานกระดาษทำการและหลักฐานทั้งหมด", N, Y],
+  ["ตรวจใบ CAR / Observation", N, Y],
+  ["ลงนามรับรอง Independent Reviewer Sign-off", N, Y],
+  ["ระยะเวลา", "นัดประชุม 1 ครั้ง", "3–5 วันทำการ"],
+  ["เหมาะกับ", "ทีมที่เพิ่งเริ่มเตรียมตรวจ", "ทีมที่ตรวจเสร็จแล้ว ต้องการความมั่นใจก่อน CB"],
+];
+$("#cmp-body").innerHTML = CMP.map(([f,a,b,strong]) => `<tr class="${strong ? "bg-gold-50" : "bg-white"}">
+  <td class="px-3 sm:px-5 py-3 text-slate-700 ${strong ? "font-semibold text-navy-900" : ""}">${f}</td>
+  <td class="px-2 sm:px-4 py-3 text-center ${strong ? "font-bold text-navy-900 whitespace-nowrap" : "text-slate-700"}">${a}</td>
+  <td class="px-2 sm:px-4 py-3 text-center bg-gold-50/60 ${strong ? "font-bold text-gold-700 whitespace-nowrap" : "text-slate-800 font-medium"}">${b}</td>
+</tr>`).join("");
+
+/* SOW modal */
+let lastFocus = null;
+function openSow() {
+  lastFocus = document.activeElement;
+  $("#sow-modal").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  $("#sow-accept").focus();
+}
+function closeSow() {
+  $("#sow-modal").classList.add("hidden");
+  document.body.style.overflow = "";
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$$(".open-sow").forEach(b => b.addEventListener("click", e => { e.preventDefault(); openSow(); }));
+$$(".sow-close").forEach(b => b.addEventListener("click", closeSow));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sow-modal").classList.contains("hidden")) closeSow(); });
+$("#sow-accept").onclick = () => {
+  $("#b-ack").checked = true; closeSow();
+  document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+};
+$$(".svc-cta").forEach(a => a.addEventListener("click", () => { $("#b-svc").value = a.dataset.service; updateSlots(); }));
+
+/* =========================================================
+   INIT
+   ========================================================= */
+renderFilters();
+renderChecklist();
+renderSummary();
+</script>
+</body>
+</html>
